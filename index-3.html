@@ -4058,7 +4058,7 @@
 
             <div style="display:flex; gap:6px; margin-bottom:10px;">
               <button class="btn-preset active" id="btnToggleTop3" style="font-size:0.72rem; padding:4px 10px;" onclick="setTopReportMode('top3', this)">👑 TOP 3 핵심</button>
-              <button class="btn-preset" id="btnToggleTop8" style="font-size:0.72rem; padding:4px 10px;" onclick="setTopReportMode('top8', this)">🌟 주도 8선 전 종목</button>
+              <button class="btn-preset" id="btnToggleTop8" style="font-size:0.72rem; padding:4px 10px;" onclick="setTopReportMode('top8', this)">🌟 순환매 10선 전 종목</button>
             </div>
 
                         <div class="share-preview-box" id="prevTopReport">1. 삼성전기 (90점) 915,000원 +11.45% | 지지 867,000원 · 목표 1,073,000원 · 손익비 1 : 3.29 · 19:50 시간외 912,000원(-0.33%) · 20일선 +5.5%, 11-05 매물대 상단까지 여력 17.3%
@@ -10573,21 +10573,21 @@
         if (btn) showToast("🏆 TOP 3 핵심 리포트 모드로 전환되었습니다.");
       } else {
         if (prevEl) prevEl.textContent = normalizeGuideText(textTop8);
-        if (titleEl) titleEl.textContent = "🌟 주도 8선 전 종목 리포트";
+        if (titleEl) titleEl.textContent = "🌟 순환매 10선 전 종목 리포트";
         if (textEl) textEl.textContent = "8선 리포트 복사";
-        if (btn) showToast("🌟 주도 8선 전 종목 리포트 모드로 전환되었습니다.");
+        if (btn) showToast("🌟 순환매 10선 전 종목 리포트 모드로 전환되었습니다.");
       }
     }
 
     function copyTopReport(btn) {
       const text = normalizeGuideText(currentTopReportMode === 'top3' ? textTop3 : textTop8);
-      const label = currentTopReportMode === 'top3' ? '턴어라운드 탑3' : '주도 8선 전 종목';
+      const label = currentTopReportMode === 'top3' ? '턴어라운드 탑3' : '순환매 10선 전 종목';
       universalCopy(text, btn, `🏆 [${label}] 텍스트가 복사되었습니다! 카톡에 붙여넣기하세요.`);
     }
 
     function shareTopReport(btn) {
       const text = normalizeGuideText(currentTopReportMode === 'top3' ? textTop3 : textTop8);
-      const label = currentTopReportMode === 'top3' ? '턴어라운드 탑3' : '주도 8선 전 종목';
+      const label = currentTopReportMode === 'top3' ? '턴어라운드 탑3' : '순환매 10선 전 종목';
       nativeShareText(`YOON STRONG ${label}`, text, btn);
     }
 
