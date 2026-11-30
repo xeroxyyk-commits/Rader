@@ -7733,9 +7733,9 @@
       instNet: '-1조255억',         // 기관 순매도 (11-30 확정 집계)
       instTurned: false,
       instSuffix: '',
-      foreignNet: '+2조9,590억',    // 외국인 2거래일 연속 순매수 (11-30 확정 집계)
-      foreignTurned: true,
-      asOf: '11-30 16:15 확정 수급',
+      foreignNet: '+2조9,590억',    // 외국인 2거래일 연속 순매수 (11-30 확정 집계 · 11-27에 전환 완료)
+      foreignTurned: false,          // 전환일(11-27)이 아니므로 '순매수 전환' 문구는 띄우지 않는다
+      asOf: '11-30 16:15 확정 · 외인 2일 연속 순매수',
       // 🌙 시간외 흐름 배지 (2026-11-27 사용자 승인) — 19:50 야간 결산 회차에서만 표시.
       //    08:00·15:20·토 09:00 회차는 showAfterhoursFlow:false 로 숨긴다.
       showAfterhoursFlow: true,
