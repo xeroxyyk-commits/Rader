@@ -1059,6 +1059,39 @@
       }
     }
 
+    /* 🚀 5+5 순환매 그룹 헤더 · 💎 반등 배지 · 📈 트레일링 미니 슬롯 (2026-12-01 사용자 승인) */
+    .track-group-head {
+      grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: 14px; padding: 10px 14px; margin-top: 4px;
+    }
+    .track-group-head.rebound { border-left-color: #38bdf8; }
+    .track-group-title { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 0.96rem; color: var(--text); }
+    .track-group-count { font-size: 0.76rem; font-weight: 800; color: var(--accent); background: var(--accent-glow); border: 1px solid var(--border-accent); padding: 3px 10px; border-radius: 9999px; }
+    .track-group-head.rebound .track-group-count { color: #38bdf8; background: rgba(56,189,248,0.12); border-color: rgba(56,189,248,0.4); }
+    .track-group-note { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); }
+    .track-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 0.68rem; font-weight: 900; padding: 2px 8px; border-radius: 9999px; border: 1px solid var(--border-accent); background: var(--accent-glow); color: var(--accent); }
+    .track-badge.rebound { border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.12); color: #38bdf8; }
+    .track-badge.core4 { border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.12); color: #f59e0b; }
+    .core4-state-badge { align-self: flex-start; font-size: 0.72rem; font-weight: 900; padding: 3px 9px; border-radius: 9999px; border: 1px solid var(--border); background: var(--surface-sub); color: var(--text-sub); }
+    .core4-state-badge.buy { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.12); color: #10b981; }
+    .core4-state-badge.reentry { border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.12); color: #38bdf8; }
+    .core4-state-badge.trailing { border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.12); color: #f59e0b; }
+    .core4-state-badge.blocked { border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.12); color: #ef4444; }
+    .trail-watch-box { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 14px 16px; margin: 0 0 24px; box-shadow: var(--shadow-sm); }
+    .trail-watch-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .trail-watch-title { font-size: 0.94rem; font-weight: 900; color: var(--text); display: flex; align-items: center; gap: 8px; }
+    .trail-watch-tag { font-size: 0.68rem; font-weight: 900; color: #f59e0b; background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.45); padding: 2px 8px; border-radius: 9999px; }
+    .trail-watch-count { font-size: 0.74rem; font-weight: 800; color: var(--text-muted); }
+    .trail-watch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 8px; }
+    .trail-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--surface-sub); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; font-size: 0.75rem; }
+    .trail-row-name { font-weight: 900; color: var(--text); display: inline-flex; align-items: center; gap: 5px; }
+    .trail-row-nums { display: flex; gap: 8px; flex-wrap: wrap; color: var(--text-sub); font-weight: 700; }
+    .trail-row-nums b { color: var(--text); font-weight: 900; }
+    .trail-row-btn { margin-left: auto; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 8px; padding: 3px 8px; font-size: 0.7rem; font-weight: 800; cursor: pointer; }
+    .trail-row-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .trail-watch-empty { font-size: 0.76rem; color: var(--text-muted); font-weight: 700; }
+
     /* Core 4 Strategic Stocks Quick Board */
     .core4-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -2440,7 +2473,7 @@
     <a href="#sec-gap-adjust" class="btn-anchor"><span>📐</span> 갭 기준가</a>
     <a href="#sec-briefing" class="btn-anchor"><span>🎙️</span> 30초 브리핑</a>
     <a href="#sec-traffic-light" class="btn-anchor"><span>🚦</span> 실전 신호등</a>
-    <a href="#sec-turnaround" class="btn-anchor" onclick="scrollToTarget('sec-turnaround'); return false;"><span>🏆</span> 턴어라운드 8선</a>
+    <a href="#sec-turnaround" class="btn-anchor" onclick="scrollToTarget('sec-turnaround'); return false;"><span>🏆</span> 순환매 10선</a>
     <a href="#sec-vs-battle" class="btn-anchor"><span>⚔️</span> 비교 배틀</a>
     <a href="#sec-flow" class="btn-anchor"><span>🔥</span> 메이저 수급</a>
     <a href="#sec-news" class="btn-anchor"><span>📰</span> DART 공시·뉴스</a>
@@ -2760,8 +2793,19 @@
 
     <!-- 1.5 USER CORE 4 STRATEGIC STOCKS QUICK BOARD -->
     <div id="sec-core4" style="margin-top:6px;">
-      <div class="section-title">🎯 사용자 지정 4대 핵심 전략주 퀵 보드 <span style="font-size:0.76rem; font-weight:600; color:var(--text-muted);">(실시간 시세·보유·눌림목 통합)</span></div>
+      <div class="section-title">🎯 사용자 지정 4대 핵심 전략주 퀵 보드 <span style="font-size:0.76rem; font-weight:600; color:var(--text-muted);">(실시간 시세·보유·눌림목 통합 · 순환매 10선과 겹침 ZERO)</span></div>
       <div class="core4-grid" id="core4Grid"></div>
+      <!-- 📈 보유자 트레일링 관리 중 (신규 추격 금지) — 손익비 1:2 미만 종목 전용 미니 슬롯 · renderTrailingWatch()가 단일 소스에서 자동 렌더 -->
+      <div class="trail-watch-box" id="trailWatchBox">
+        <div class="trail-watch-head">
+          <div>
+            <div class="trail-watch-title">📈 보유자 트레일링 관리 중 <span class="trail-watch-tag">신규 추격 금지</span></div>
+            <div class="trail-watch-sub" id="trailWatchSub" style="font-size:0.74rem; color:var(--text-muted); font-weight:700; margin-top:3px;">손익비 1:2 미만 · 목표 근접 종목을 자동 추적합니다.</div>
+          </div>
+          <span class="trail-watch-count" id="trailWatchCount">0종목</span>
+        </div>
+        <div class="trail-watch-grid" id="trailWatchGrid"></div>
+      </div>
     </div>
 
     <!-- 1.6 CASH REINVESTMENT ALLOCATOR -->
@@ -2788,7 +2832,7 @@
       <div class="reinvest-top">
         <div>
           <div style="font-size:1.05rem; font-weight:900; color:var(--text);">📐 야간선물 갭 반영 기준가 자동 환산</div>
-          <div style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;">코스피200 야간선물 등락률을 그대로 먹여 4대 핵심주·8대 턴어라운드의 예상 시초가·손절선·목표가를 호가 단위로 환산합니다. <strong>[최신 야간선물]</strong>을 누르면 레이더 최신 실측치로 리셋됩니다.</div>
+          <div style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;">코스피200 야간선물 등락률을 그대로 먹여 4대 핵심주·순환매 10선의 예상 시초가·손절선·목표가를 호가 단위로 환산합니다. <strong>[최신 야간선물]</strong>을 누르면 레이더 최신 실측치로 리셋됩니다.</div>
         </div>
         <div class="reinvest-input-wrap gap-controls">
           <span style="font-size:0.82rem; font-weight:700;">야간선물 등락률(%):</span>
@@ -2804,7 +2848,7 @@
       <div class="gap-premarket-note" id="gapPremarketNote">📊 NXT 프리마켓 실측(<strong>11-30 08:08</strong>, 15:20·19:50·토 09:00 회차는 직전 08:00 장전 기록 그대로 유지): 리노공업 53,500(+2.10%) · HD현대마린 190,500(+0.11%) · LS ELECTRIC 124,100(+1.97%) · 알테오젠 191,300(+2.68%) · 현대차 277,000(+2.97%) · 한국항공우주 104,700(+0.48%) · S-Oil 100,700(+0.90%) · 삼성중공업 14,840(+1.30%) · 한미반도체 164,300(+1.92%) · 삼성전자 182,400(+1.84%) · SK하이닉스 1,147,000(+3.33%) · 삼성전기 840,000(+2.31%) · 한국전력 26,400(+0.96%) · <strong>네오사피엔스·대한항공·원익IPS 미체결</strong> · 12-01 08:00 장전 회차에서 새 프리마켓 실측치로 교체됩니다</div>
       <div class="gap-tabs">
         <button type="button" class="gap-tab-btn active" data-tab="core4" onclick="switchGapTab('core4', this)">🎯 4대 핵심주</button>
-        <button type="button" class="gap-tab-btn" data-tab="turn8" onclick="switchGapTab('turn8', this)">🏆 8대 턴어라운드</button>
+        <button type="button" class="gap-tab-btn" data-tab="turn8" onclick="switchGapTab('turn8', this)">🏆 순환매 10선</button>
       </div>
       <div class="gap-grid" id="gapAdjustGrid"></div>
       <div class="gap-summary" id="gapAdjustSummary"></div>
@@ -3280,7 +3324,7 @@
     </div>
 
     <!-- 4. Stock Ranking & Discovery (PUBLIC) -->
-    <div class="section-title" id="sec-turnaround" data-alias="sec-ranking">🏆 실전 신규 발굴 & 낙폭과대 턴어라운드 8선 랭킹 (레이더 100점 만점)</div>
+    <div class="section-title" id="sec-turnaround" data-alias="sec-ranking">🏆 실전 신규 발굴 — 🚀 주도 순환매 5선 · 💎 낙폭과대 반등 5선 (최대 5+5 탄력 정원제 · 레이더 100점)</div>
     <div id="sec-ranking"></div>
 
     <!-- 4-Axis Quant Score Model Banner -->
@@ -3414,11 +3458,11 @@
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-top:1px solid var(--border); padding-top:12px;">
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn-preset" onclick="resetToDefaultTurnaroundStocks()" style="font-size:0.78rem; padding:6px 12px;">
-            🔄 최신 턴어라운드 탑픽 8선 복원
+            🔄 최신 순환매 10선(5+5) 복원
           </button>
         </div>
         <button class="btn-preset active" onclick="applyStockSwitcherHub()" style="background:var(--success); color:#ffffff; border-color:var(--success); font-weight:900; font-size:0.84rem; padding:8px 18px; border-radius:12px; box-shadow:0 4px 12px rgba(16,185,129,0.25);">
-          ⚡ 8대 전 모듈 유기적 동시 반영 (0ms)
+          ⚡ 순환매 10선 전 모듈 동시 반영 (0ms)
         </button>
       </div>
     </div>
@@ -3969,7 +4013,7 @@
         <div class="share-card" id="shareCardStock">
           <div>
             <div class="share-card-header">
-              <span class="share-card-title" id="shareCardStockTitle">🎯 8대 주도 종목 실전 가이드</span>
+              <span class="share-card-title" id="shareCardStockTitle">🎯 순환매 10선 · 4대주 실전 가이드</span>
               <span class="tag tag-highlight" style="font-size:0.7rem; color:var(--accent); border-color:var(--border-accent);" id="shareCardStockTag">원클릭 카톡 복사</span>
             </div>
             <div class="share-card-desc" id="shareCardStockDesc">종목을 선택하면 해당 종목의 손익비·지지선·실전 대응 가이드가 즉시 완성됩니다.</div>
@@ -4465,7 +4509,7 @@
       { id: 'sec-traffic-light', name: '오늘 8대 주도주 실전 행동 신호등' },
       { id: 'sec-vs-battle', name: '1:1 종목 퀀트 비교 배틀 엔진' },
       { id: 'sec-market-view', name: '윤스트롱 퀀트 마켓 뷰 & 전략주 브리핑' },
-      { id: 'rankingGrid', name: '실전 신규 발굴 & 낙폭과대 턴어라운드 8선' },
+      { id: 'rankingGrid', name: '실전 신규 발굴 — 주도 순환매 5선 · 낙폭과대 반등 5선' },
       { id: 'sec-core4', name: '4대 핵심 전략주 퀵 보드' },
       { id: 'sec-cash-reinvest', name: '익절 현금 재투자 배분 시뮬레이터' },
       { id: 'sec-gap-adjust', name: '야간선물 갭 반영 기준가 자동 환산' }
@@ -4809,6 +4853,7 @@
     "name": "삼성전기",
     "market": "코스피/부품",
     "category": "value",
+    "track": "momentum",
     "currentPrice": 915000.0,
     "priceStr": "915,000원",
     "changeStr": "+11.45%",
@@ -4931,6 +4976,7 @@
     "name": "리노공업",
     "market": "코스닥/반도체 소켓",
     "category": "new kospi",
+    "track": "core",
     "currentPrice": 53900.0,
     "priceStr": "53,900원",
     "changeStr": "+2.86%",
@@ -5053,6 +5099,7 @@
     "name": "현대차",
     "market": "코스피/자동차",
     "category": "new kospi",
+    "track": "momentum",
     "currentPrice": 282000.0,
     "priceStr": "282,000원",
     "changeStr": "+4.83%",
@@ -5175,6 +5222,7 @@
     "name": "한미반도체",
     "market": "코스피/반도체 장비",
     "category": "new kospi",
+    "track": "momentum",
     "currentPrice": 167900.0,
     "priceStr": "167,900원",
     "changeStr": "+4.16%",
@@ -5297,6 +5345,7 @@
     "name": "알테오젠",
     "market": "코스닥/바이오",
     "category": "new kospi",
+    "track": "momentum",
     "currentPrice": 193800.0,
     "priceStr": "193,800원",
     "changeStr": "+4.03%",
@@ -5419,6 +5468,7 @@
     "name": "원익IPS",
     "market": "코스닥/장비",
     "category": "new kosdaq",
+    "track": "momentum",
     "currentPrice": 73800.0,
     "priceStr": "73,800원",
     "changeStr": "+5.88%",
@@ -5541,6 +5591,7 @@
     "name": "삼성전자",
     "market": "코스피/반도체",
     "category": "value",
+    "track": "rebound",
     "currentPrice": 191700.0,
     "priceStr": "191,700원",
     "changeStr": "+7.04%",
@@ -5663,6 +5714,7 @@
     "name": "한국전력",
     "market": "코스피/유틸리티",
     "category": "value",
+    "track": "rebound",
     "currentPrice": 26650.0,
     "priceStr": "26,650원",
     "changeStr": "+1.91%",
@@ -5785,6 +5837,7 @@
     "name": "LS ELECTRIC",
     "market": "코스피/전력기기",
     "category": "core kospi",
+    "track": "core",
     "currentPrice": 131600.0,
     "priceStr": "131,600원",
     "changeStr": "+8.13%",
@@ -5907,6 +5960,7 @@
     "name": "SK하이닉스",
     "market": "코스피/반도체",
     "category": "value",
+    "track": "value",
     "currentPrice": 1237000.0,
     "priceStr": "1,237,000원",
     "changeStr": "+11.44%",
@@ -6029,6 +6083,7 @@
     "name": "네오사피엔스",
     "market": "코스닥/AI 플랫폼",
     "category": "core kospi",
+    "track": "core",
     "currentPrice": 5150.0,
     "priceStr": "5,150원",
     "changeStr": "+8.08%",
@@ -6151,6 +6206,7 @@
     "name": "HD현대마린솔루션",
     "market": "코스피/조선AM",
     "category": "new kospi",
+    "track": "core",
     "currentPrice": 189900.0,
     "priceStr": "189,900원",
     "changeStr": "-0.21%",
@@ -6273,6 +6329,7 @@
     "name": "삼성중공업",
     "market": "코스피/조선",
     "category": "new kospi",
+    "track": "value",
     "currentPrice": 15100.0,
     "priceStr": "15,100원",
     "changeStr": "+3.07%",
@@ -6395,6 +6452,7 @@
     "name": "한국항공우주",
     "market": "코스피/방산",
     "category": "new kospi",
+    "track": "value",
     "currentPrice": 105000.0,
     "priceStr": "105,000원",
     "changeStr": "+0.77%",
@@ -6517,6 +6575,7 @@
     "name": "S-Oil",
     "market": "코스피/정유",
     "category": "new kospi",
+    "track": "rebound",
     "currentPrice": 101500.0,
     "priceStr": "101,500원",
     "changeStr": "+1.70%",
@@ -6639,6 +6698,7 @@
     "name": "대한항공",
     "market": "코스피/항공",
     "category": "new kospi",
+    "track": "value",
     "currentPrice": 31300.0,
     "priceStr": "31,300원",
     "changeStr": "+3.81%",
@@ -6758,7 +6818,30 @@
   }
 };
 
-  const DEFAULT_TURNAROUND_CODES = ['009150', '058470', '005380', '042700', '196170', '240810', '005930', '015760'];
+  // =========================================================================
+  // 🎯 4 + 5 + 5 구조 단일 소스 (2026-12-01 사용자 승인)
+  //   · 4대 핵심주(CORE4_CODES)는 상단 전담 관제 보드 전용 — 하단 순환매 슬롯에서 전면 제외(겹침 ZERO)
+  //   · 🚀 주도 순환매 최대 5선 = DEFAULT_MOMENTUM_CODES (외인·기관 수급 + 정배열 모멘텀 추세)
+  //   · 💎 낙폭과대 반등 최대 5선 = DEFAULT_REBOUND_CODES (20일선 이격·과매도 바닥 탈출)
+  //   · 합산 = DEFAULT_TURNAROUND_CODES (최대 10선 탄력 정원제 · 4 + 최대 10 = 최대 14종목 무중복)
+  //   · 손익비 1:2 미달·진입 금지 종목은 렌더 단계에서 자동 공석 처리(실측 수치는 절대 임의 변경 금지)
+  //  ※ scheduled-action 보존 규칙 대상 — 4대주는 어떤 경우에도 순환매 10선에 넣지 않는다.
+  // =========================================================================
+  const CORE4_CODES = ['058470', '443060', '0161M0', '010120'];
+
+  const DEFAULT_MOMENTUM_CODES = ['009150', '005380', '042700', '196170', '240810'];   // 🚀 주도 순환매 (최대 5)
+  const DEFAULT_REBOUND_CODES = ['005930', '015760', '010950'];                         // 💎 낙폭과대 반등 (최대 5)
+  const TURNAROUND_SLOT_CAP = 5;                                                        // 트랙별 정원
+
+  const DEFAULT_TURNAROUND_CODES = ['009150', '005380', '042700', '196170', '240810', '005930', '015760', '010950'];
+  // 두 트랙 목록과 합산본이 어긋나면(자동 갱신본이 한쪽만 고친 경우) 합산본을 정본으로 재구성한다.
+  (function normalizeTurnaroundCodes() {
+    const merged = DEFAULT_MOMENTUM_CODES.concat(DEFAULT_REBOUND_CODES)
+      .filter((c, i, arr) => arr.indexOf(c) === i && CORE4_CODES.indexOf(c) < 0);
+    DEFAULT_TURNAROUND_CODES.length = 0;
+    merged.forEach(c => DEFAULT_TURNAROUND_CODES.push(c));
+  })();
+
   let currentTurnaroundCodes = [...DEFAULT_TURNAROUND_CODES];
     let currentActiveStockCodes = [...DEFAULT_TURNAROUND_CODES];
 
@@ -6994,8 +7077,7 @@
     //  전 모듈에 100% 연동한다. 값은 항상 TURNAROUND_MASTER_DATA 실측값만 사용.
     //  ※ scheduled-action 보존 규칙 대상 — 함수·버튼·LED 클래스를 삭제하지 말 것
     // =========================================================================
-    const CORE4_CODES = ['058470', '443060', '0161M0', '010120'];
-
+    // ※ CORE4_CODES 는 파일 상단 '4 + 5 + 5 구조 단일 소스' 블록에서 선언한다(중복 선언 금지).
     function withCore4Extra(codes) {
       const base = Array.isArray(codes) ? codes.slice() : [];
       CORE4_CODES.forEach(c => { if (base.indexOf(c) < 0) base.push(c); });
@@ -7066,7 +7148,7 @@
     function renderCore4Board() {
       const grid = document.getElementById('core4Grid');
       if (!grid || typeof TURNAROUND_MASTER_DATA === 'undefined') return;
-      const coreCodes = ['058470', '443060', '0161M0', '010120'];
+      const coreCodes = CORE4_CODES.slice();
       let portfolioMap = {};
       try {
         if (typeof getWatchlistItems === 'function') {
@@ -7109,6 +7191,7 @@
               <div><span class="lbl">목표가</span><strong><span class="led-dot green sm" aria-hidden="true"></span> ${tgtShort}</strong></div>
               <div><span class="lbl">손익비</span><strong>${d.rrRatio || '-'}</strong></div>
             </div>
+            ${core4StateBadgeHtml(d.code)}
             ${getEventBadgesHtml(d.code)}
             <div class="core4-status"><span class="led-dot ${ledCls} sm" aria-hidden="true"></span><span>${badgeText}</span></div>
             <div class="core4-actions">
@@ -8177,31 +8260,236 @@
           <span class="gap-div-chip sync">✅ 동조 ${cntSync}</span>
           <span class="gap-div-chip under">📉 갭 미달 ${cntUnder}</span>
           <span class="gap-div-chip none">➖ 미체결 ${cntNone}</span>
-          <span class="gap-div-chip">대상 ${cards.length}종목 (4대 핵심주 + 8선) · 기준 ${pmAsof} NXT vs 야간선물 ${gapPctText(nightPct)}</span>
+          <span class="gap-div-chip">대상 ${cards.length}종목 (4대 핵심주 + 순환매 10선) · 기준 ${pmAsof} NXT vs 야간선물 ${gapPctText(nightPct)}</span>
         `;
       }
     }
 
-    function renderRankingGrid(codes) {
-      const grid = document.getElementById('rankingGrid');
+    // =========================================================================
+    // 🚀 4 + 5 + 5 구조 엔진 (2026-12-01 사용자 승인)
+    //   · 4대 핵심주(CORE4_CODES)는 상단 전담 관제 보드에서만 다룬다 → 순환매 10선과 겹침 ZERO
+    //   · 🚀 주도 순환매 5선 / 💎 낙폭과대 반등 5선 = 최대 5+5 탄력 정원제(기준 미달은 공석)
+    //   · 모든 수치는 TURNAROUND_MASTER_DATA 실측값(rrRatio · actionSignalText · score)에서만 파생
+    //  ※ scheduled-action 보존 규칙 대상 — 함수 삭제 금지
+    // =========================================================================
+    const TRACK_META = {
+      momentum: { key: 'momentum', emoji: '🚀', label: '주도 순환매', groupTitle: '주도 순환매 5선', cls: 'momentum' },
+      rebound: { key: 'rebound', emoji: '💎', label: '낙폭과대 반등', groupTitle: '낙폭과대 반등 5선', cls: 'rebound' }
+    };
+
+    function masterEntry(code) {
+      return (typeof TURNAROUND_MASTER_DATA !== 'undefined' && TURNAROUND_MASTER_DATA[code]) || null;
+    }
+
+    function rrValue(code) {
+      const d = masterEntry(code);
+      if (!d) return 0;
+      const parts = String(d.rrRatio || '').split(':');
+      const v = parseFloat(parts.length > 1 ? parts[1] : parts[0]);
+      return isFinite(v) ? v : 0;
+    }
+
+    function isCore4Code(code) {
+      return CORE4_CODES.indexOf(code) >= 0;
+    }
+
+    function isEntryBlocked(code) {
+      const d = masterEntry(code);
+      if (!d) return true;
+      const t = String(d.actionSignalText || '') + ' ' + String(d.actionSignal || '');
+      return /(⛔|신규 진입 금지|SELL)/.test(t);
+    }
+
+    function trackOf(code) {
+      if (isCore4Code(code)) return 'core4';
+      if (DEFAULT_MOMENTUM_CODES.indexOf(code) >= 0) return 'momentum';
+      if (DEFAULT_REBOUND_CODES.indexOf(code) >= 0) return 'rebound';
+      const d = masterEntry(code);
+      if (d && (d.track === 'momentum' || d.track === 'rebound')) return d.track;
+      return '';
+    }
+
+    function trackEmoji(code) {
+      const t = trackOf(code);
+      if (t === 'momentum') return '🚀';
+      if (t === 'rebound') return '💎';
+      if (t === 'core4') return '🎯';
+      return '';
+    }
+
+    function trackBadgeHtml(code, short) {
+      const t = trackOf(code);
+      if (t === 'momentum') return `<span class="track-badge">🚀 ${short ? '주도' : '주도 순환매'}</span>`;
+      if (t === 'rebound') return `<span class="track-badge rebound">💎 ${short ? '반등' : '낙폭과대 반등'}</span>`;
+      if (t === 'core4') return `<span class="track-badge core4">🎯 ${short ? '4대주' : '4대 핵심주'}</span>`;
+      return '';
+    }
+
+    // 손익비 1:2 이상 + 진입 금지 아님 = 순환매 슬롯 통과 (미달은 공석으로 남겨 시장 온도를 드러낸다)
+    function passesTurnaroundSlot(code) {
+      if (!masterEntry(code) || isCore4Code(code) || isEntryBlocked(code)) return false;
+      return rrValue(code) >= 2;
+    }
+
+    function resolveTrackCodes(track) {
+      const declared = (track === 'momentum') ? DEFAULT_MOMENTUM_CODES : DEFAULT_REBOUND_CODES;
+      const have = declared.filter(c => masterEntry(c) && !isCore4Code(c));
+      if (!have.length) return [];   // 마스터 데이터 로딩 대기
+      // 기준 통과 종목만 정원(최대 5)까지 — 미달이면 억지로 채우지 않고 공석(0/5)으로 남긴다
+      return have.filter(passesTurnaroundSlot).slice(0, TURNAROUND_SLOT_CAP);
+    }
+
+    function resolveTurnaroundSlots() {
+      const momentum = resolveTrackCodes('momentum');
+      const rebound = resolveTrackCodes('rebound');
+      return { momentum: momentum, rebound: rebound, all: momentum.concat(rebound) };
+    }
+
+    // 카드 보조 배지 — 실측 판정 문구에서만 파생(별도 하드코딩 금지)
+    function turnoverStatePill(code) {
+      const d = masterEntry(code);
+      if (!d) return '';
+      const t = String(d.actionSignalText || '');
+      if (/(⛔|신규 진입 금지)/.test(t)) {
+        return '<span class="track-badge" style="border-color:rgba(239,68,68,0.45);background:rgba(239,68,68,0.12);color:#ef4444;">⛔ 진입 금지</span>';
+      }
+      if (/(신규 진입 보류|후보 대기)/.test(t)) {
+        return '<span class="track-badge" style="border-color:rgba(148,163,184,0.5);background:rgba(148,163,184,0.12);color:var(--text-muted);">⏳ 후보 대기</span>';
+      }
+      if (rrValue(code) >= 2) {
+        return '<span class="track-badge" style="border-color:rgba(16,185,129,0.45);background:rgba(16,185,129,0.12);color:#10b981;">🔥 손익비 1:2 통과</span>';
+      }
+      return '<span class="track-badge" style="border-color:rgba(245,158,11,0.45);background:rgba(245,158,11,0.12);color:#f59e0b;">📈 트레일링 관리</span>';
+    }
+
+    function trackGroupHeaderHtml(track, shown) {
+      const meta = TRACK_META[track];
+      const pass = (shown || []).filter(passesTurnaroundSlot).length;
+      const seat = Math.max(0, TURNAROUND_SLOT_CAP - pass);
+      const note = seat > 0
+        ? `기준 통과 ${pass}종목 · 공석 ${seat}석 (손익비 1:2 미만은 트레일링 슬롯으로 분리)`
+        : '정원 충족 · 손익비 1:2 이상 진입 가능 종목 전원';
+      return `<div class="track-group-head ${meta.cls}" data-track="${track}">
+        <div class="track-group-title"><span>${meta.emoji}</span> ${meta.groupTitle} <span class="track-group-count">${pass}/${TURNAROUND_SLOT_CAP}</span></div>
+        <div class="track-group-note">${note}</div>
+      </div>`;
+    }
+
+    // ---------------------------------------------------------------------
+    // 🎯 4대 핵심주 자동 상태 배지 (단일 소스: rrRatio · actionSignalText)
+    //    🔥 추천급 타점 / 🔄 재진입 자리 회복 / 📈 트레일링 관리 · 추격 금지 / ⛔ 진입 금지
+    // ---------------------------------------------------------------------
+    const CORE4_BADGE_STORE_KEY = 'yoon_core4_state_badge_v1';
+    let CORE4_BADGE_PREV = null;
+
+    function readCore4BadgeHistory() {
+      try { return JSON.parse(localStorage.getItem(CORE4_BADGE_STORE_KEY) || '{}') || {}; } catch (e) { return {}; }
+    }
+
+    function core4PrevState() {
+      if (CORE4_BADGE_PREV === null) CORE4_BADGE_PREV = readCore4BadgeHistory();
+      return CORE4_BADGE_PREV;
+    }
+
+    function core4StateBadge(code) {
+      const d = masterEntry(code);
+      if (!d) return { key: 'none', cls: '', label: '' };
+      const rr = rrValue(code);
+      const t = String(d.actionSignalText || '');
+      if (/(⛔|신규 진입 금지)/.test(t)) return { key: 'blocked', cls: 'blocked', label: '⛔ 진입 금지' };
+      if (rr > 0 && rr < 2) return { key: 'trailing', cls: 'trailing', label: '📈 트레일링 관리 · 추격 금지' };
+      const prev = core4PrevState()[code];
+      if (prev === 'trailing' || prev === 'under') return { key: 'reentry', cls: 'reentry', label: '🔄 재진입 자리 회복' };
+      return { key: 'buy', cls: 'buy', label: '🔥 추천급 타점' };
+    }
+
+    function core4StateBadgeHtml(code) {
+      const b = core4StateBadge(code);
+      if (!b.label) return '';
+      const d = masterEntry(code) || {};
+      const rr = rrValue(code);
+      return `<div class="core4-state-badge ${b.cls}" id="core4StateBadge_${code}" title="실측 손익비 ${d.rrRatio || '-'} · ${d.actionSignal || ''} 자동 판정">${b.label} <span style="opacity:.75;font-weight:800;">· ${d.rrRatio || '-'}</span></div>`;
+    }
+
+    // 이번 회차 상태를 기록해 다음 회차의 '🔄 재진입 자리 회복' 판정 근거로 쓴다.
+    function rememberCore4BadgeState() {
+      const next = {};
+      CORE4_CODES.forEach(code => {
+        const b = core4StateBadge(code);
+        if (b.key !== 'none') next[code] = b.key;
+      });
+      try { localStorage.setItem(CORE4_BADGE_STORE_KEY, JSON.stringify(next)); } catch (e) {}
+    }
+
+    // ---------------------------------------------------------------------
+    // 📈 보유자 트레일링 관리 중 (신규 추격 금지) — 손익비 1:2 미만 종목 미니 슬롯
+    //    TRAILING_WATCH_CODES 는 마스터 실측 손익비에서 자동 파생(회차마다 자동 갱신)
+    // ---------------------------------------------------------------------
+    function deriveTrailingWatchCodes() {
+      if (typeof TURNAROUND_MASTER_DATA === 'undefined') return [];
+      const out = [];
+      Object.keys(TURNAROUND_MASTER_DATA).forEach(code => {
+        const rr = rrValue(code);
+        if (rr > 0 && rr < 2) out.push(code);
+      });
+      return out.sort((a, b) => (Number((masterEntry(b) || {}).score) || 0) - (Number((masterEntry(a) || {}).score) || 0));
+    }
+
+    const TRAILING_WATCH_CODES = deriveTrailingWatchCodes();
+
+    function renderTrailingWatch() {
+      const grid = document.getElementById('trailWatchGrid');
+      const cntEl = document.getElementById('trailWatchCount');
+      const subEl = document.getElementById('trailWatchSub');
       if (!grid) return;
-      let html = '';
-      codes.forEach((code, idx) => {
-        const s = TURNAROUND_MASTER_DATA[code];
-        if (!s) return;
-        const rank = idx + 1;
-        let tagsHtml = '';
-        s.tags.forEach((tag, tIdx) => {
-          tagsHtml += `<span class="tag${tIdx === 0 ? ' tag-highlight' : ''}">${tag}</span> `;
-        });
-        const b = s.bars;
-        html += `
-        <div class="stock-card" id="stockCard_${code}" data-rank="${rank}" data-name="${s.name} ${s.code}" data-category="${s.category}">
+      const codes = (TRAILING_WATCH_CODES || []).filter(c => masterEntry(c));
+      if (cntEl) cntEl.textContent = codes.length + '종목';
+      if (subEl) {
+        subEl.textContent = codes.length
+          ? `손익비 1:2 미만 · 목표 근접 ${codes.length}종목 — 신규 추격 금지, 보유분은 지지선(트레일링 익절선) 사수만 관리합니다.`
+          : '손익비 1:2 미만 종목이 없습니다 — 전 종목 신규 진입 가능 구간입니다.';
+      }
+      if (!codes.length) {
+        grid.innerHTML = '<div class="trail-watch-empty">📈 트레일링 관리 대상 없음 — 순환매 10선 전 종목이 손익비 1:2 이상입니다.</div>';
+        return;
+      }
+      grid.innerHTML = codes.map(code => {
+        const d = masterEntry(code);
+        const stopShort = String(d.stopLossStr || '').split(' ')[0] || '-';
+        const tgtShort = String(d.targetStr || '').split(' ')[0] || '-';
+        const coreTag = isCore4Code(code) ? '<span class="track-badge core4" style="font-size:0.62rem;padding:1px 6px;">🎯 4대주</span>' : '';
+        const price = Number(d.currentPrice) || 0;
+        const tgt = Number(d.target) || 0;
+        const stop = Number(d.stopLoss) || 0;
+        const qty = Number(d.qty) || 1;
+        return `<div class="trail-row" data-code="${code}">
+          <span class="trail-row-name">${d.icon || '📌'} ${d.name}${coreTag}</span>
+          <span class="trail-row-nums">현재 <b>${d.priceStr || '-'}</b> · 지지 <b>${stopShort}</b> · 목표 <b>${tgtShort}</b> · <b>${d.rrRatio || '-'}</b></span>
+          <button type="button" class="trail-row-btn" onclick="loadStockToCalc('${code}', '${d.name}', ${price}, ${tgt}, ${stop}, ${qty})" title="손익비 계산기로 세팅">🧮 계산</button>
+          <button type="button" class="trail-row-btn" onclick="jumpToScaleSim('${code}')" title="분할매수 시뮬레이터로 이동">🧱 분할</button>
+        </div>`;
+      }).join('');
+    }
+
+    // ---------------------------------------------------------------------
+    // 랭킹 카드 1장 HTML — 실측 마스터 값만 사용(수치 하드코딩 금지)
+    // ---------------------------------------------------------------------
+    function buildStockCardHtml(code, rank) {
+      const s = masterEntry(code);
+      if (!s) return '';
+      let tagsHtml = '';
+      (s.tags || []).forEach((tag, tIdx) => {
+        tagsHtml += `<span class="tag${tIdx === 0 ? ' tag-highlight' : ''}">${tag}</span> `;
+      });
+      const b = s.bars || { momentum: '-', momPct: '0%', supply: '-', supPct: '0%', value: '-', valPct: '0%', tech: '-', techPct: '0%' };
+      return `
+        <div class="stock-card" id="stockCard_${code}" data-rank="${rank}" data-name="${s.name} ${s.code}" data-category="${s.category}" data-track="${trackOf(code) || 'custom'}">
           <div>
             <div class="stock-top">
               <div class="rank-badge" style="position:relative;">${rank}${rank <= 3 ? `<span class="led-dot ${rank === 1 ? 'gold' : (rank === 2 ? 'emerald' : 'blue')} sm" style="position:absolute; top:-3px; right:-3px;" aria-hidden="true"></span>` : ''}</div>
               <div class="stock-info">
                 <div class="stock-title">${s.name} <span class="stock-meta">${s.code} · ${s.market}</span></div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin:5px 0 3px;">${trackBadgeHtml(code, false)}${turnoverStatePill(code)}</div>
                 <div style="font-size:0.78rem; color:var(--text-sub);">현재가: ${s.priceStr} (${s.changeStr})</div>
               </div>
               <div class="score-badge">
@@ -8260,7 +8548,41 @@
           </div>
         </div>
         `;
+    }
+
+    function renderRankingGrid(codes) {
+      const grid = document.getElementById('rankingGrid');
+      if (!grid) return;
+      const slots = resolveTurnaroundSlots();
+      const list = (Array.isArray(codes) && codes.length) ? codes.slice() : slots.all.slice();
+      const groups = { momentum: [], rebound: [] };
+      const extra = [];
+      list.forEach(code => {
+        if (!masterEntry(code) || isCore4Code(code)) return;   // 4대주는 상단 전담 보드에서만
+        const t = trackOf(code);
+        if (t === 'momentum' || t === 'rebound') {
+          // 손익비 1:2 미달·진입 금지 종목은 순환매 슬롯에 올리지 않는다(트레일링 슬롯에서 관리)
+          if (groups[t].indexOf(code) < 0 && passesTurnaroundSlot(code)) groups[t].push(code);
+        } else if (extra.indexOf(code) < 0) {
+          extra.push(code);
+        }
       });
+      let rankNo = 0;
+      let html = '';
+      ['momentum', 'rebound'].forEach(track => {
+        html += trackGroupHeaderHtml(track, groups[track]);
+        if (!groups[track].length) {
+          html += `<div class="track-group-note" style="grid-column:1/-1; padding:2px 4px 8px;">${TRACK_META[track].emoji} ${TRACK_META[track].label} 슬롯 공석 — 손익비 1:2 이상 · 진입 금지 제외 기준을 통과한 종목이 아직 없습니다.</div>`;
+        }
+        groups[track].forEach(code => { html += buildStockCardHtml(code, ++rankNo); });
+      });
+      if (extra.length) {
+        html += `<div class="track-group-head" data-track="custom">
+          <div class="track-group-title">📋 직접 선택 종목 <span class="track-group-count">${extra.length}종목</span></div>
+          <div class="track-group-note">종목 교체 허브에서 추가한 종목 · 전 모듈 동시 연동</div>
+        </div>`;
+        extra.forEach(code => { html += buildStockCardHtml(code, ++rankNo); });
+      }
       grid.innerHTML = html;
       applyGeneralLimits();
     }
@@ -8273,7 +8595,7 @@
         const s = TURNAROUND_MASTER_DATA[code];
         if (!s) return;
         const active = idx === 0 ? ' active' : '';
-        html += `<button class="global-chip${active}" data-code="${code}" onclick="globalSyncStock('${code}', this)"><span>${s.icon}</span> <strong>${s.name}</strong> <span style="font-size:0.7rem; opacity:0.85;">(${s.priceStr} ${s.changeStr})</span></button>`;
+        html += `<button class="global-chip${active}" data-code="${code}" onclick="globalSyncStock('${code}', this)"><span>${trackEmoji(code)}${s.icon}</span> <strong>${s.name}</strong> <span style="font-size:0.7rem; opacity:0.85;">(${s.priceStr} ${s.changeStr})</span></button>`;
       });
       cont.innerHTML = html;
     }
@@ -8290,7 +8612,7 @@
         const active = (idx === 0) ? ' active' : '';
         const lead = isCore4Only
           ? `<span class="led-dot ${core4LedClass(code)} sm" aria-hidden="true"></span> 🎯 4대주`
-          : `${idx + 1}위`;
+          : `${trackEmoji(code)} ${idx + 1}위`;
         html += `<button class="btn-preset${active}" id="calcPreset_${code}" onclick="setCalcWithActive('${s.name}', ${s.currentPrice}, ${s.target}, ${s.stopLoss}, ${s.qty}, this)">${s.icon} ${lead} ${s.name} (${s.score}점 · ${s.priceStr})</button>`;
       });
       cont.innerHTML = html;
@@ -8305,7 +8627,7 @@
         if (!s) return;
         const isCore4Only = (codes || []).indexOf(code) < 0;
         const active = idx === 0 ? ' active' : '';
-        html += `<button class="flow-tab-btn${active}" data-code="${code}"${isCore4Only ? ' data-core4="1"' : ''} onclick="switchFlowStock('${code}', this)"><span class="led-dot ${core4LedClass(code)} sm" aria-hidden="true"></span><span>${s.icon}</span> ${s.name} (${code})</button>`;
+        html += `<button class="flow-tab-btn${active}" data-code="${code}"${isCore4Only ? ' data-core4="1"' : ''} onclick="switchFlowStock('${code}', this)"><span class="led-dot ${core4LedClass(code)} sm" aria-hidden="true"></span><span>${trackEmoji(code)}${s.icon}</span> ${s.name} (${code})</button>`;
       });
       cont.innerHTML = html;
     }
@@ -8323,7 +8645,7 @@
         if (!s) return;
         const active = (code === activeCode) ? ' active' : '';
         const isCore4Only = (codes || []).indexOf(code) < 0;
-        html += `<button class="flow-tab-btn${active}" data-code="${code}"${isCore4Only ? ' data-core4="1"' : ''} onclick="switchStressStock('${code}', this)"><span class="led-dot ${core4LedClass(code)} sm" aria-hidden="true"></span><span>${s.icon}</span> ${s.name}</button>`;
+        html += `<button class="flow-tab-btn${active}" data-code="${code}"${isCore4Only ? ' data-core4="1"' : ''} onclick="switchStressStock('${code}', this)"><span class="led-dot ${core4LedClass(code)} sm" aria-hidden="true"></span><span>${trackEmoji(code)}${s.icon}</span> ${s.name}</button>`;
       });
       cont.innerHTML = html;
     }
@@ -8337,7 +8659,7 @@
         if (!s) return;
         const isCore4Only = (codes || []).indexOf(code) < 0;
         const active = idx === 0 ? ' active' : '';
-        html += `<button class="flow-tab-btn${active}" data-code="${code}"${isCore4Only ? ' data-core4="1"' : ''} onclick="switchScaleStock('${code}', this)"><span class="led-dot ${core4LedClass(code)} sm" aria-hidden="true"></span>${s.icon} ${s.name}</button>`;
+        html += `<button class="flow-tab-btn${active}" data-code="${code}"${isCore4Only ? ' data-core4="1"' : ''} onclick="switchScaleStock('${code}', this)"><span class="led-dot ${core4LedClass(code)} sm" aria-hidden="true"></span>${trackEmoji(code)}${s.icon} ${s.name}</button>`;
       });
       cont.innerHTML = html;
     }
@@ -8346,11 +8668,11 @@
       const cont = document.getElementById('compassStockTabs');
       if (!cont) return;
       let html = '';
-      codes.forEach((code, idx) => {
+      withCore4Extra(codes).forEach((code, idx) => {
         const s = TURNAROUND_MASTER_DATA[code];
         if (!s) return;
         const active = idx === 0 ? ' active' : '';
-        html += `<button class="flow-tab-btn${active}" data-code="${code}" onclick="switchCompassStock('${code}', this)">${s.icon} ${s.name}</button>`;
+        html += `<button class="flow-tab-btn${active}" data-code="${code}" onclick="switchCompassStock('${code}', this)">${trackEmoji(code)} ${s.icon} ${s.name}</button>`;
       });
       cont.innerHTML = html;
     }
@@ -8359,11 +8681,11 @@
       const cont = document.getElementById('timelineStockTabs');
       if (!cont) return;
       let html = '';
-      codes.forEach((code, idx) => {
+      withCore4Extra(codes).forEach((code, idx) => {
         const s = TURNAROUND_MASTER_DATA[code];
         if (!s) return;
         const active = idx === 0 ? ' active' : '';
-        html += `<button class="flow-tab-btn${active}" data-code="${code}" onclick="switchTimelineStock('${code}', this)">${s.icon} ${s.name}</button>`;
+        html += `<button class="flow-tab-btn${active}" data-code="${code}" onclick="switchTimelineStock('${code}', this)">${trackEmoji(code)} ${s.icon} ${s.name}</button>`;
       });
       html += `<button class="flow-tab-btn" onclick="switchTimelineStock('common', this)">🌐 주도 섹터 공통</button>`;
       cont.innerHTML = html;
@@ -8373,11 +8695,12 @@
       const cont = document.getElementById('shareStockTabs');
       if (!cont) return;
       let html = '';
-      codes.forEach((code, idx) => {
+      // 4대 핵심주(리노공업 포함)까지 실전 가이드 탭에 항상 노출 — 11-27 복구 함수 보존
+      withCore4Extra(codes).forEach((code, idx) => {
         const s = TURNAROUND_MASTER_DATA[code];
         if (!s) return;
         const active = idx === 0 ? ' active' : '';
-        html += `<button class="flow-tab-btn${active}" data-code="${code}" onclick="switchShareStock('${code}', this)">${s.icon} ${s.name}</button>`;
+        html += `<button class="flow-tab-btn${active}" data-code="${code}" onclick="switchShareStock('${code}', this)">${trackEmoji(code)} ${s.icon} ${s.name}</button>`;
       });
       cont.innerHTML = html;
     }
@@ -8389,7 +8712,7 @@
       codes.forEach(code => {
         const s = TURNAROUND_MASTER_DATA[code];
         if (!s) return;
-        html += `<button class="pill" onclick="filterDart('${code}', this)">${s.name}</button>`;
+        html += `<button class="pill" onclick="filterDart('${code}', this)">${trackEmoji(code)} ${s.name}</button>`;
       });
       cont.innerHTML = html;
     }
@@ -8402,6 +8725,8 @@
 
       syncMasterDataToSubmodules();
       renderCore4Board();
+      if (typeof rememberCore4BadgeState === 'function') rememberCore4BadgeState();
+      if (typeof renderTrailingWatch === 'function') renderTrailingWatch();
       renderCashReinvest();
       renderGapAdjust();
       if (typeof renderGapDivergence === 'function') renderGapDivergence();
@@ -8502,7 +8827,7 @@
     function applyStockSwitcherHub() {
       renderAllModules(pendingStockCodes);
       toggleStockSwitcherHub();
-      showToast("⚡ 8대 턴어라운드 종목 교체 & 전 모듈 360도 유기적 연동이 완료되었습니다!");
+      showToast("⚡ 순환매 10선(주도·반등) 종목 교체 & 전 모듈 360도 유기적 연동이 완료되었습니다!");
       triggerHaptic(20);
     }
 
@@ -8510,7 +8835,7 @@
       pendingStockCodes = [...DEFAULT_TURNAROUND_CODES];
       renderAllModules(pendingStockCodes);
       renderStockSwitcherHub();
-      showToast("🔄 최신 턴어라운드 탑픽 8선으로 원상 복원되었습니다!");
+      showToast("🔄 최신 순환매 10선(🚀 주도 5 · 💎 반등 5)으로 원상 복원되었습니다!");
       triggerHaptic(15);
     }
 
@@ -10146,7 +10471,7 @@
         el.classList.remove('highlight-active');
         void el.offsetWidth;
         el.classList.add('highlight-active');
-        if (id === 'sec-turnaround') showToast('🏆 턴어라운드 8선 랭킹 구역으로 이동했습니다!');
+        if (id === 'sec-turnaround') showToast('🏆 순환매 10선(🚀 주도 · 💎 반등) 랭킹 구역으로 이동했습니다!');
         else if (id === 'multiPortfolioBox') showToast('📊 멀티 포트폴리오 구역으로 이동했습니다!');
       }
     }
