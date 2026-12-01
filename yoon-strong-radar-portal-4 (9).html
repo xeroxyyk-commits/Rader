@@ -4523,9 +4523,22 @@
     const GLOBAL_TRIAL_EXPIRE = GLOBAL_TRIAL_START + (7 * 24 * 60 * 60 * 1000); // 2026-11-09 21:00:00 KST
     let trialExpireDate;
 
+    // [2026-12-02] 연장 코드 교체 회차: 저장 키를 v2로 올려, 이전 코드로 통과했던 기기의
+    // 잔존 localStorage 값을 일괄 무효화한다(구 키는 읽지 않고 즉시 폐기).
+    const TRIAL_EXPIRE_KEY = 'yoon_trial_expire_v2';
+    const TRIAL_EXPIRE_KEY_LEGACY = 'yoon_trial_override_expire';
+    const TRIAL_HISTORY_FLAG = 'yoon_trial_used_v1';
+
     function initTrial() {
+      // 구 버전 연장 세션 청소 (값은 이관하지 않음 = 강제 재인증)
+      try {
+        if (localStorage.getItem(TRIAL_EXPIRE_KEY_LEGACY)) {
+          localStorage.setItem(TRIAL_HISTORY_FLAG, '1');
+          localStorage.removeItem(TRIAL_EXPIRE_KEY_LEGACY);
+        }
+      } catch (e) {}
       // 관리자가 슈퍼 관리자 콘솔에서 명시적으로 리셋/연장한 값이 있는지 확인
-      const override = localStorage.getItem('yoon_trial_override_expire');
+      const override = localStorage.getItem(TRIAL_EXPIRE_KEY);
       if (override) {
         trialExpireDate = parseInt(override, 10);
       } else {
@@ -4658,7 +4671,7 @@
 
       if (diff <= 0) {
         // 신규(미인증) 방문자 vs 7일 체험 만료 사용자 구분 문구 적용
-        const hasUsedTrial = !!localStorage.getItem('yoon_trial_override_expire');
+        const hasUsedTrial = !!(localStorage.getItem(TRIAL_EXPIRE_KEY) || localStorage.getItem(TRIAL_HISTORY_FLAG));
         const gateStatusBadge = document.getElementById('gateStatusBadge');
         const gateDescText = document.getElementById('gateDescText');
         const gateFooterStatus = document.getElementById('gateFooterStatus');
@@ -4730,7 +4743,7 @@
 
 
     // User 7-Day Trial Extension Code Engine (Base64 난독화: 번호 원천 비공개)
-    const _USER_EXT_CODE = "Njc4OQ==";
+    const _USER_EXT_CODE = "Nzk0Mg==";
 
     // =========================================================================
     // 5회 연속 인증 실패 시 즉시 접속 차단 (Brute-force Protection)
@@ -4756,7 +4769,8 @@
         localStorage.setItem('yoon_auth_blocked_at', new Date().toISOString());
         sessionStorage.removeItem('yoon_admin_auth');
         localStorage.removeItem('yoon_admin_auth');
-        localStorage.removeItem('yoon_trial_override_expire');
+        localStorage.removeItem(TRIAL_EXPIRE_KEY);
+        localStorage.removeItem(TRIAL_EXPIRE_KEY_LEGACY);
       } catch (e) {}
       isAdmin = false;
       trialExpireDate = new Date().getTime() - 1000;
@@ -4829,7 +4843,7 @@
 
       if (val === validCode) {
         const newExpire = new Date().getTime() + (7 * 24 * 60 * 60 * 1000);
-        localStorage.setItem('yoon_trial_override_expire', newExpire);
+        localStorage.setItem(TRIAL_EXPIRE_KEY, newExpire);
         trialExpireDate = newExpire;
         if (isAdmin) {
           sessionStorage.removeItem('yoon_admin_auth');
@@ -4852,11 +4866,11 @@
     function resetTrial(days) {
       if (days === 0) {
         trialExpireDate = new Date().getTime() - 1000;
-        localStorage.setItem('yoon_trial_override_expire', trialExpireDate);
+        localStorage.setItem(TRIAL_EXPIRE_KEY, trialExpireDate);
       } else {
         const start = new Date().getTime();
         trialExpireDate = start + (days * 24 * 60 * 60 * 1000);
-        localStorage.setItem('yoon_trial_override_expire', trialExpireDate);
+        localStorage.setItem(TRIAL_EXPIRE_KEY, trialExpireDate);
       }
       updateTrialDisplay();
       showToast(days === 0 ? "⚠️ 방문자 체험 만료 상태가 즉시 활성화되었습니다! (VIP 게이트 작동)" : `🔄 방문자 체험 기간이 ${days}일로 리셋되었습니다.`);
@@ -10219,7 +10233,7 @@
       const userExtCode = atob(_USER_EXT_CODE);
       if (pinInput.value.trim() === userExtCode) {
         const newExpire = new Date().getTime() + (7 * 24 * 60 * 60 * 1000);
-        localStorage.setItem('yoon_trial_override_expire', newExpire);
+        localStorage.setItem(TRIAL_EXPIRE_KEY, newExpire);
         trialExpireDate = newExpire;
         if (isAdmin) {
           sessionStorage.removeItem('yoon_admin_auth');
