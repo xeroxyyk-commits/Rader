@@ -1073,6 +1073,43 @@
     .track-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 0.68rem; font-weight: 900; padding: 2px 8px; border-radius: 9999px; border: 1px solid var(--border-accent); background: var(--accent-glow); color: var(--accent); }
     .track-badge.rebound { border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.12); color: #38bdf8; }
     .track-badge.core4 { border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.12); color: #f59e0b; }
+
+    /* =========================================================================
+       🆕 신규 편입 3회차 손익비 추적 · 📊 매회차 변동 자동 표시 배지 (2026-12-02 신설)
+        · 360px 모바일·카톡 인앱에서 가로 잘림 없이 줄바꿈(flex-wrap)만 사용한다.
+       ※ scheduled-action 보존 규칙 대상 — 클래스 삭제 금지
+       ========================================================================= */
+    .track-badge.entry-round { border-color: rgba(168,85,247,0.45); background: rgba(168,85,247,0.12); color: #a855f7; }
+    .track-badge.entry-round.up { border-color: rgba(16,185,129,0.5); background: rgba(16,185,129,0.12); color: #10b981; }
+    .track-badge.entry-round.down { border-color: rgba(245,158,11,0.55); background: rgba(245,158,11,0.14); color: #f59e0b; }
+    .track-badge.entry-round.flat { border-color: rgba(148,163,184,0.5); background: rgba(148,163,184,0.12); color: var(--text-muted); }
+    .track-badge.entry-round .et-arrow { font-weight: 900; }
+    .track-badge.round-delta { border-color: rgba(148,163,184,0.5); background: var(--surface-sub); color: var(--text-sub); }
+    .track-badge.round-delta.up { border-color: rgba(16,185,129,0.5); background: rgba(16,185,129,0.12); color: #10b981; }
+    .track-badge.round-delta.down { border-color: rgba(245,158,11,0.55); background: rgba(245,158,11,0.14); color: #f59e0b; }
+    .track-badge.round-delta.stop { border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.12); color: #38bdf8; }
+    .track-badge.round-delta.target { border-color: rgba(168,85,247,0.45); background: rgba(168,85,247,0.12); color: #a855f7; }
+    .track-badge.round-delta.track { border-color: rgba(99,102,241,0.45); background: rgba(99,102,241,0.12); color: #6366f1; }
+    .track-badge.round-delta.status { border-color: rgba(148,163,184,0.5); background: var(--surface-sub); color: var(--text-sub); }
+
+    .round-delta-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+      background: linear-gradient(135deg, rgba(2,132,199,0.08), rgba(16,185,129,0.08));
+      border: 1px solid var(--border-accent); border-left: 4px solid var(--accent);
+      border-radius: 14px; padding: 10px 14px; margin: 0 0 14px;
+      font-size: 0.8rem; font-weight: 800; color: var(--text-sub); line-height: 1.6;
+      word-break: keep-all; overflow-wrap: anywhere; max-width: 100%;
+    }
+    .round-delta-bar.is-quiet { border-left-color: var(--text-muted); background: var(--surface-sub); }
+    .round-delta-bar .rdb-title { color: var(--text); font-weight: 900; }
+    .round-delta-bar .rdb-body { color: var(--text-sub); }
+    .round-delta-bar .rdb-chip { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); border-radius: 9999px; padding: 2px 9px; }
+    .core4-delta-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 2px; }
+    @media (max-width: 480px) {
+      .round-delta-bar { font-size: 0.74rem; padding: 9px 11px; border-radius: 12px; gap: 5px 8px; }
+      .round-delta-bar .rdb-chip { font-size: 0.68rem; padding: 2px 8px; }
+      .track-badge.entry-round, .track-badge.round-delta { font-size: 0.64rem; padding: 2px 7px; }
+    }
     .core4-state-badge { align-self: flex-start; font-size: 0.72rem; font-weight: 900; padding: 3px 9px; border-radius: 9999px; border: 1px solid var(--border); background: var(--surface-sub); color: var(--text-sub); }
     .core4-state-badge.buy { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.12); color: #10b981; }
     .core4-state-badge.reentry { border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.12); color: #38bdf8; }
@@ -3475,6 +3512,9 @@
         </button>
       </div>
     </div>
+
+    <!-- 📊 직전 회차 대비 변동 요약 — renderRoundDeltaSummary()가 PREV_SNAPSHOT_META와 마스터 실측치를 자동 비교 -->
+    <div id="roundDeltaSummaryBar" class="round-delta-bar"></div>
 
     <!-- Stock Cards Grid with TradingView Chart Launchers -->
     <div class="ranking-grid" id="rankingGrid">
@@ -7061,7 +7101,14 @@
     "ahPrice": 79400.0,
     "ahPct": 1.66,
     "mixOpen": 79200
-  },
+  ,
+    "entryTracking": {
+      "session": 2,
+      "maxSessions": 3,
+      "entryAsOf": "12-01 15:20",
+      "initialRR": 5.45,
+      "prevRR": 5.45
+    }},
   "080220": {
     "code": "080220",
     "name": "제주반도체",
@@ -7190,7 +7237,14 @@
     "ahPrice": 58100.0,
     "ahPct": 1.4,
     "mixOpen": 58100
-  },
+  ,
+    "entryTracking": {
+      "session": 2,
+      "maxSessions": 3,
+      "entryAsOf": "12-01 15:20",
+      "initialRR": 3.55,
+      "prevRR": 3.55
+    }},
   "042660": {
     "code": "042660",
     "name": "한화오션",
@@ -7319,7 +7373,14 @@
     "ahPrice": 48650.0,
     "ahPct": 0.93,
     "mixOpen": 48700
-  },
+  ,
+    "entryTracking": {
+      "session": 2,
+      "maxSessions": 3,
+      "entryAsOf": "12-01 15:20",
+      "initialRR": 3.55,
+      "prevRR": 3.55
+    }},
   "131290": {
     "code": "131290",
     "name": "티에스이",
@@ -7448,7 +7509,14 @@
     "ahPrice": 178500.0,
     "ahPct": 1.71,
     "mixOpen": 178100
-  },
+  ,
+    "entryTracking": {
+      "session": 2,
+      "maxSessions": 3,
+      "entryAsOf": "12-01 15:20",
+      "initialRR": 3.28,
+      "prevRR": 3.28
+    }},
   "000500": {
     "code": "000500",
     "name": "가온전선",
@@ -7577,7 +7645,14 @@
     "ahPrice": 251500.0,
     "ahPct": 1.62,
     "mixOpen": 251000
-  }
+  ,
+    "entryTracking": {
+      "session": 2,
+      "maxSessions": 3,
+      "entryAsOf": "12-01 15:20",
+      "initialRR": 3.36,
+      "prevRR": 3.36
+    }}
 };
 
   // =========================================================================
@@ -7953,6 +8028,7 @@
               <div><span class="lbl">목표가</span><strong><span class="led-dot green sm" aria-hidden="true"></span> ${tgtShort}</strong></div>
               <div><span class="lbl">손익비</span><strong>${d.rrRatio || '-'}</strong></div>
             </div>
+            ${core4RoundDeltaRowHtml(d.code)}
             ${core4StateBadgeHtml(d.code)}
             ${getEventBadgesHtml(d.code)}
             <div class="core4-status"><span class="led-dot ${ledCls} sm" aria-hidden="true"></span><span>${badgeText}</span></div>
@@ -9116,6 +9192,372 @@
       return { momentum: momentum, rebound: rebound, all: momentum.concat(rebound) };
     }
 
+    // =========================================================================
+    // 🆕 신규 편입 3회차 손익비 추적 & 📊 매회차 변동 자동 표시 (2026-12-02 사용자 승인)
+    //   · 단일 소스: TURNAROUND_MASTER_DATA[code].entryTracking · prevSnapshot
+    //                + 직전 회차 스냅샷 PREV_SNAPSHOT_META(asOf·stocks)
+    //   · 카드 배지·요약 바·4대주 배지는 computeRoundDeltas() 결과에서만 파생한다(수치 하드코딩 금지).
+    //  ※ scheduled-action 보존 규칙 대상 — 상수·함수 삭제·개명 금지
+    // =========================================================================
+    const ENTRY_TRACK_MAX_SESSIONS = 3;
+    const RADAR_ROUND_SLOTS = ['08:00', '15:20', '19:50'];   // 평일 3타임 · 토 09:00 · 일 휴장
+
+    // 직전 회차(12-01 15:20) 스냅샷 — 매 회차 갱신 시 이 객체만 새 회차 값으로 교체한다.
+    const PREV_SNAPSHOT_META = {
+      asOf: '12-01 15:20',
+      stocks: {
+        '009150': { rr: 1.59, stopLoss: 858000, target: 1073000, track: 'momentum', status: 'trailing' },
+        '058470': { rr: 4.09, stopLoss: 52100, target: 57700, track: 'core4', status: 'core4' },
+        '005380': { rr: 4.31, stopLoss: 273500, target: 308000, track: 'momentum', status: 'pass' },
+        '042700': { rr: 2.51, stopLoss: 166400, target: 191000, track: 'momentum', status: 'pass' },
+        '196170': { rr: 4.63, stopLoss: 185900, target: 213500, track: 'momentum', status: 'pass' },
+        '240810': { rr: 6.00, stopLoss: 71700, target: 84300, track: 'momentum', status: 'pass' },
+        '005930': { rr: 2.90, stopLoss: 181200, target: 228000, track: 'rebound', status: 'pass' },
+        '015760': { rr: 2.27, stopLoss: 26000, target: 28450, track: 'rebound', status: 'wait' },
+        '010120': { rr: 1.05, stopLoss: 123000, target: 160600, track: 'core4', status: 'core4' },
+        '000660': { rr: 0.71, stopLoss: 1176000, target: 1320000, track: 'value', status: 'trailing' },
+        '0161M0': { rr: 2.81, stopLoss: 5100, target: 6090, track: 'core4', status: 'blocked' },
+        '443060': { rr: 1.23, stopLoss: 177900, target: 197500, track: 'core4', status: 'core4' },
+        '010140': { rr: 4.57, stopLoss: 15710, target: 18050, track: 'value', status: 'wait' },
+        '047810': { rr: 0.29, stopLoss: 103500, target: 109700, track: 'value', status: 'trailing' },
+        '010950': { rr: 1.16, stopLoss: 98700, target: 108400, track: 'rebound', status: 'trailing' },
+        '003490': { rr: 1.00, stopLoss: 30100, target: 32300, track: 'value', status: 'trailing' },
+        '007660': { rr: 5.45, stopLoss: 75000, target: 95000, track: 'rebound', status: 'pass' },
+        '080220': { rr: 3.55, stopLoss: 54000, target: 69000, track: 'rebound', status: 'pass' },
+        '042660': { rr: 3.55, stopLoss: 46000, target: 56000, track: 'rebound', status: 'pass' },
+        '131290': { rr: 3.28, stopLoss: 147000, target: 269000, track: 'rebound', status: 'pass' },
+        '000500': { rr: 3.36, stopLoss: 214000, target: 360000, track: 'momentum', status: 'pass' }
+      }
+    };
+    const PREV_SNAPSHOT_MAP = PREV_SNAPSHOT_META.stocks;
+
+    let ROUND_DELTA_CACHE = null;
+
+    function numOrNull(v) {
+      if (v === null || v === undefined || v === '') return null;
+      const n = Number(v);
+      return isFinite(n) ? n : null;
+    }
+
+    function round2(v) {
+      return Math.round((Number(v) || 0) * 100) / 100;
+    }
+
+    function signedRR(v) {
+      const n = round2(v);
+      return (n > 0 ? '+' : '') + n.toFixed(2);
+    }
+
+    function fmtRoundPrice(v) {
+      const n = numOrNull(v);
+      if (n === null) return '-';
+      const parts = String(n).split('.');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return parts.join('.');
+    }
+
+    // 직전 회차 스냅샷 1종목 추출 — 마스터 prevSnapshot > 평면 prev* 필드 > PREV_SNAPSHOT_MAP 순
+    function prevSnapshotOf(code) {
+      const d = masterEntry(code);
+      if (!d) return null;
+      const map = (typeof PREV_SNAPSHOT_MAP !== 'undefined' && PREV_SNAPSHOT_MAP) ? PREV_SNAPSHOT_MAP : {};
+      const base = map[code] || {};
+      const own = (d.prevSnapshot && typeof d.prevSnapshot === 'object') ? d.prevSnapshot : {};
+      const pick = (key, flatKey) => {
+        if (own[key] !== undefined && own[key] !== null) return own[key];
+        if (d[flatKey] !== undefined && d[flatKey] !== null) return d[flatKey];
+        if (base[key] !== undefined && base[key] !== null) return base[key];
+        return null;
+      };
+      const snap = {
+        asOf: own.asOf || base.asOf || (PREV_SNAPSHOT_META && PREV_SNAPSHOT_META.asOf) || '',
+        rr: numOrNull(pick('rr', 'prevRR')),
+        stopLoss: numOrNull(pick('stopLoss', 'prevStopLoss')),
+        target: numOrNull(pick('target', 'prevTarget')),
+        track: pick('track', 'prevTrack'),
+        status: pick('status', 'prevStatus')
+      };
+      if (snap.rr === null && snap.stopLoss === null && snap.target === null && snap.track === null && snap.status === null) return null;
+      return snap;
+    }
+
+    // 이번 회차 진입 판정 — 배지·변동 비교 공용(문구는 actionSignalText 단일 소스)
+    //   blocked(진입 금지) > core4(4대주 전담) > pass(순환매 슬롯 통과) > trailing(1:2 미만) > wait(후보 대기)
+    function roundStatusOf(code) {
+      const d = masterEntry(code);
+      if (!d) return '';
+      const t = String(d.actionSignalText || '');
+      if (/(⛔|신규 진입 금지)/.test(t)) return 'blocked';
+      if (isCore4Code(code)) return 'core4';
+      const tr = trackOf(code);
+      const declared = (tr === 'momentum') ? DEFAULT_MOMENTUM_CODES : ((tr === 'rebound') ? DEFAULT_REBOUND_CODES : []);
+      if (declared.indexOf(code) >= 0 && passesTurnaroundSlot(code)) return 'pass';
+      if (rrValue(code) > 0 && rrValue(code) < 2) return 'trailing';
+      return 'wait';
+    }
+
+    const ROUND_STATUS_META = {
+      blocked: { emoji: '⛔', label: '진입 금지' },
+      core4: { emoji: '🎯', label: '4대주' },
+      wait: { emoji: '⏳', label: '후보 대기' },
+      pass: { emoji: '🔥', label: '1:2 통과' },
+      trailing: { emoji: '📈', label: '트레일링' }
+    };
+
+    const ROUND_TRACK_LABEL = { momentum: '주도', rebound: '반등', core4: '4대주', value: '가치' };
+
+    function roundTrackLabel(t) {
+      if (!t) return '-';
+      return ROUND_TRACK_LABEL[t] || String(t);
+    }
+
+    function roundTrackOf(code) {
+      const d = masterEntry(code);
+      if (!d) return '';
+      return trackOf(code) || d.track || '';
+    }
+
+    function roundSlotsForDate(dt) {
+      const dow = dt.getDay();
+      if (dow === 0) return [];
+      if (dow === 6) return ['09:00'];
+      return RADAR_ROUND_SLOTS;
+    }
+
+    // entryAsOf 만 있고 session 이 비었을 때 회차를 자동 파생(08:00·15:20·19:50 / 토 09:00)
+    function deriveEntrySession(entryAsOf) {
+      const m = String(entryAsOf || '').match(/(\d{1,2})-(\d{1,2})\s+(\d{1,2}):(\d{2})/);
+      if (!m) return 1;
+      const now = new Date();
+      let start = new Date(now.getFullYear(), Number(m[1]) - 1, Number(m[2]), Number(m[3]), Number(m[4]), 0, 0);
+      if (start.getTime() > now.getTime() + 86400000) {
+        start = new Date(now.getFullYear() - 1, start.getMonth(), start.getDate(), start.getHours(), start.getMinutes());
+      }
+      const cursor = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+      const endDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      let count = 0;
+      let guard = 0;
+      while (cursor.getTime() <= endDay.getTime() && guard < 400) {
+        roundSlotsForDate(cursor).forEach(slot => {
+          const parts = String(slot).split(':');
+          const slotTime = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate(), Number(parts[0]), Number(parts[1]), 0, 0);
+          if (slotTime.getTime() >= start.getTime() - 60000 && slotTime.getTime() <= now.getTime()) count++;
+        });
+        cursor.setDate(cursor.getDate() + 1);
+        guard++;
+      }
+      return Math.max(1, count);
+    }
+
+    // entryTracking 정규화 — session 명시값 우선, 없으면 entryAsOf에서 자동 파생
+    function entryTrackingOf(code) {
+      const d = masterEntry(code);
+      if (!d || !d.entryTracking || typeof d.entryTracking !== 'object') return null;
+      const et = d.entryTracking;
+      const maxRaw = numOrNull(et.maxSessions);
+      const maxSessions = (maxRaw !== null && maxRaw > 0) ? maxRaw : ENTRY_TRACK_MAX_SESSIONS;
+      const stored = numOrNull(et.session);
+      const session = stored !== null ? stored : deriveEntrySession(et.entryAsOf);
+      return {
+        raw: et,
+        entryAsOf: et.entryAsOf || '',
+        maxSessions: maxSessions,
+        initialRR: numOrNull(et.initialRR),
+        prevRR: numOrNull(et.prevRR),
+        session: session
+      };
+    }
+
+    // 📊 매회차 변동 계산 — 직전 회차 스냅샷 ↔ 현재 마스터 실측치
+    function computeRoundDeltas() {
+      const result = {
+        asOf: (typeof PREV_SNAPSHOT_META !== 'undefined' && PREV_SNAPSHOT_META && PREV_SNAPSHOT_META.asOf) || '',
+        stocks: {},
+        changed: [],
+        rrChanged: [],
+        stopChanged: [],
+        targetChanged: [],
+        trackChanged: [],
+        statusChanged: [],
+        newTracking: [],
+        graduated: [],
+        hasSnapshot: false,
+        quiet: true
+      };
+      if (typeof TURNAROUND_MASTER_DATA === 'undefined' || !TURNAROUND_MASTER_DATA) return result;
+      Object.keys(TURNAROUND_MASTER_DATA).forEach(code => {
+        const d = TURNAROUND_MASTER_DATA[code];
+        if (!d) return;
+        const snap = prevSnapshotOf(code);
+        const curRR = round2(rrValue(code));
+        const curStop = numOrNull(d.stopLoss);
+        const curTarget = numOrNull(d.target);
+        const curTrack = roundTrackOf(code);
+        const curStatus = roundStatusOf(code);
+        const rec = {
+          code: code,
+          name: d.name || code,
+          rr: curRR,
+          prevRR: snap ? snap.rr : null,
+          rrDelta: 0,
+          stopLoss: curStop,
+          prevStopLoss: snap ? snap.stopLoss : null,
+          stopDelta: 0,
+          target: curTarget,
+          prevTarget: snap ? snap.target : null,
+          targetDelta: 0,
+          track: curTrack,
+          prevTrack: snap ? snap.track : null,
+          trackChanged: false,
+          status: curStatus,
+          prevStatus: snap ? snap.status : null,
+          statusChanged: false,
+          session: null,
+          maxSessions: ENTRY_TRACK_MAX_SESSIONS,
+          initialRR: null,
+          badges: []
+        };
+        if (snap) {
+          result.hasSnapshot = true;
+          if (rec.prevRR !== null) rec.rrDelta = round2(curRR - rec.prevRR);
+          if (rec.prevStopLoss !== null && curStop !== null) rec.stopDelta = curStop - rec.prevStopLoss;
+          if (rec.prevTarget !== null && curTarget !== null) rec.targetDelta = curTarget - rec.prevTarget;
+          rec.trackChanged = !!(rec.prevTrack && curTrack && String(rec.prevTrack) !== String(curTrack));
+          rec.statusChanged = !!(rec.prevStatus && curStatus && String(rec.prevStatus) !== String(curStatus));
+        }
+        if (rec.rrDelta !== 0) {
+          rec.badges.push({ cls: rec.rrDelta > 0 ? 'up' : 'down', text: `📊 손익비 ${signedRR(rec.rrDelta)}` });
+          result.rrChanged.push(code);
+        }
+        if (rec.stopDelta !== 0) {
+          rec.badges.push({ cls: 'stop', text: `🛡️ 지지 ${fmtRoundPrice(rec.prevStopLoss)}→${fmtRoundPrice(rec.stopLoss)}` });
+          result.stopChanged.push(code);
+        }
+        if (rec.targetDelta !== 0) {
+          rec.badges.push({ cls: 'target', text: `🎯 목표 ${fmtRoundPrice(rec.prevTarget)}→${fmtRoundPrice(rec.target)}` });
+          result.targetChanged.push(code);
+        }
+        if (rec.trackChanged) {
+          rec.badges.push({ cls: 'track', text: `🔀 ${roundTrackLabel(rec.prevTrack)}→${roundTrackLabel(rec.track)}` });
+          result.trackChanged.push(code);
+        }
+        if (rec.statusChanged) {
+          const meta = ROUND_STATUS_META[rec.status] || { emoji: '🔁', label: rec.status };
+          rec.badges.push({ cls: 'status', text: `${meta.emoji} ${meta.label} 전환` });
+          result.statusChanged.push(code);
+        }
+        if (rec.badges.length) result.changed.push(code);
+
+        const et = entryTrackingOf(code);
+        if (et) {
+          rec.session = et.session;
+          rec.maxSessions = et.maxSessions;
+          rec.initialRR = et.initialRR;
+          if (et.session <= et.maxSessions) result.newTracking.push(code);
+          else result.graduated.push(code);
+        }
+        result.stocks[code] = rec;
+      });
+      result.changed.sort((a, b) => Math.abs(result.stocks[b].rrDelta) - Math.abs(result.stocks[a].rrDelta));
+      result.quiet = (result.changed.length === 0 && result.newTracking.length === 0);
+      return result;
+    }
+
+    function roundDeltaState() {
+      if (!ROUND_DELTA_CACHE) ROUND_DELTA_CACHE = computeRoundDeltas();
+      return ROUND_DELTA_CACHE;
+    }
+
+    // 🆕 랭킹·4대주 카드 상단 3회차 추적 배지 (session ≤ maxSessions 일 때만)
+    function entryTrackingBadgeHtml(code) {
+      const et = entryTrackingOf(code);
+      if (!et) return '';
+      if (!(et.session >= 1 && et.session <= et.maxSessions)) return '';   // 3회차 초과 = 자동 졸업
+      const cur = round2(rrValue(code));
+      const init = et.initialRR;
+      let dir = 'flat';
+      let arrow = '–';
+      if (init !== null && cur > 0) {
+        if (cur > init + 0.004) { dir = 'up'; arrow = '▲'; }
+        else if (cur < init - 0.004) { dir = 'down'; arrow = '▼'; }
+      }
+      const initTxt = (init !== null) ? '1:' + init.toFixed(2) : '-';
+      const curTxt = (cur > 0) ? '1:' + cur.toFixed(2) : '-';
+      const diffTxt = (init !== null && cur > 0) ? ' · 초기 대비 ' + signedRR(cur - init) : '';
+      const title = `편입 ${et.entryAsOf || '-'} · ${et.session}/${et.maxSessions}회차 추적${diffTxt}`;
+      return `<span class="track-badge entry-round ${dir}" id="entryTrackBadge_${code}" title="${title}">🆕 ${et.session}/${et.maxSessions}회차 · 손익비 ${initTxt} → ${curTxt} <b class="et-arrow">${arrow}</b></span>`;
+    }
+
+    // 📊 카드별 직전 회차 변동 배지 (변동이 있는 종목만)
+    function roundDeltaBadgeHtml(code) {
+      const st = roundDeltaState();
+      const rec = st.stocks[code];
+      if (!rec || !rec.badges || !rec.badges.length) return '';
+      return rec.badges.map(b => `<span class="track-badge round-delta ${b.cls}" id="roundDeltaBadge_${code}_${b.cls}" title="직전 회차(${st.asOf}) 대비">${b.text}</span>`).join(' ');
+    }
+
+    function core4RoundDeltaRowHtml(code) {
+      const entry = entryTrackingBadgeHtml(code);
+      const delta = roundDeltaBadgeHtml(code);
+      if (!entry && !delta) return '';
+      return `<div class="core4-delta-row">${entry}${delta}</div>`;
+    }
+
+    // 📊 랭킹 상단 요약 바 문구 — 변동 0건이면 조용한 한 줄
+    function buildRoundDeltaSummaryHtml(state) {
+      const st = state || roundDeltaState();
+      const nm = code => (st.stocks[code] && st.stocks[code].name) || code;
+      if (!st.hasSnapshot) {
+        return '<span class="rdb-title">📊 직전 회차 변동</span>' +
+          '<span class="rdb-chip">직전 회차 스냅샷 미설정 — 다음 회차 갱신부터 자동 비교됩니다.</span>';
+      }
+      if (st.quiet) {
+        return '<span class="rdb-title">📊 직전 회차 대비 라인업·타점 변동 없음</span>' +
+          `<span class="rdb-chip">기준 ${st.asOf} · 추적 ${Object.keys(st.stocks).length}종목 그대로</span>`;
+      }
+      const parts = [];
+      const levelSet = {};
+      st.rrChanged.concat(st.stopChanged).forEach(c => { levelSet[c] = true; });
+      const levelCodes = st.changed.filter(c => levelSet[c]);
+      if (levelCodes.length) {
+        parts.push(`지지/손익비 조정 ${levelCodes.length}종목(` + levelCodes.map(c => {
+          const r = st.stocks[c];
+          return nm(c) + (r.rrDelta !== 0 ? ' ' + signedRR(r.rrDelta) : ' 지지');
+        }).join(' · ') + ')');
+      }
+      if (st.targetChanged.length) {
+        parts.push(`목표가 조정 ${st.targetChanged.length}종목(${st.targetChanged.map(nm).join(' · ')})`);
+      }
+      if (st.trackChanged.length) {
+        parts.push(`라인업 변동 ${st.trackChanged.length}종목(${st.trackChanged.map(nm).join(' · ')})`);
+      }
+      if (st.statusChanged.length) {
+        parts.push(`상태 전환 ${st.statusChanged.length}종목(${st.statusChanged.map(nm).join(' · ')})`);
+      }
+      if (st.newTracking.length) {
+        const sessions = [];
+        st.newTracking.forEach(c => {
+          const r = st.stocks[c];
+          const s = `${r.session}/${r.maxSessions}`;
+          if (sessions.indexOf(s) < 0) sessions.push(s);
+        });
+        parts.push(`신규 추적 ${st.newTracking.length}종목(${sessions.join('·')}회차)`);
+      }
+      if (st.graduated.length) {
+        parts.push(`추적 졸업 ${st.graduated.length}종목(${st.graduated.map(nm).join(' · ')})`);
+      }
+      return `<span class="rdb-title">📊 직전 회차(${st.asOf}) 대비 변동:</span><span class="rdb-body">${parts.join(' · ')}</span>`;
+    }
+
+    function renderRoundDeltaSummary() {
+      ROUND_DELTA_CACHE = computeRoundDeltas();
+      const el = document.getElementById('roundDeltaSummaryBar');
+      if (!el) return;
+      el.className = 'round-delta-bar' + (ROUND_DELTA_CACHE.quiet ? ' is-quiet' : '');
+      el.setAttribute('data-asof', ROUND_DELTA_CACHE.asOf || '');
+      el.innerHTML = buildRoundDeltaSummaryHtml(ROUND_DELTA_CACHE);
+    }
+
     // 카드 보조 배지 — 실측 판정 문구에서만 파생(별도 하드코딩 금지)
     function turnoverStatePill(code) {
       const d = masterEntry(code);
@@ -9260,7 +9702,7 @@
               <div class="rank-badge" style="position:relative;">${rank}${rank <= 3 ? `<span class="led-dot ${rank === 1 ? 'gold' : (rank === 2 ? 'emerald' : 'blue')} sm" style="position:absolute; top:-3px; right:-3px;" aria-hidden="true"></span>` : ''}</div>
               <div class="stock-info">
                 <div class="stock-title">${s.name} <span class="stock-meta">${s.code} · ${s.market}</span></div>
-                <div style="display:flex; gap:6px; flex-wrap:wrap; margin:5px 0 3px;">${trackBadgeHtml(code, false)}${turnoverStatePill(code)}</div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin:5px 0 3px;">${trackBadgeHtml(code, false)}${turnoverStatePill(code)}${entryTrackingBadgeHtml(code)}${roundDeltaBadgeHtml(code)}</div>
                 <div style="font-size:0.78rem; color:var(--text-sub);">현재가: ${s.priceStr} (${s.changeStr})</div>
               </div>
               <div class="score-badge">
@@ -9493,6 +9935,7 @@
       if (!codes || codes.length === 0) codes = DEFAULT_TURNAROUND_CODES;
       currentActiveStockCodes = codes;
       localStorage.setItem('yoon_active_stocks', JSON.stringify(codes));
+      ROUND_DELTA_CACHE = null;   // 회차 렌더마다 직전 회차 델타 재계산
 
       syncMasterDataToSubmodules();
       renderCore4Board();
@@ -9503,6 +9946,7 @@
       if (typeof renderGapDivergence === 'function') renderGapDivergence();
       if (typeof renderStageTimeline === 'function') renderStageTimeline();
       if (typeof updateAiCoachGreeting === 'function') updateAiCoachGreeting();
+      if (typeof renderRoundDeltaSummary === 'function') renderRoundDeltaSummary();
       renderRankingGrid(codes);
       renderGlobalChips(codes);
       renderCalcPresets(codes);
