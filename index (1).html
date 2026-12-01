@@ -3439,7 +3439,7 @@
       </div>
       <div class="filter-pills" id="rankingFilterPills">
         <span style="font-size:0.75rem; color:var(--text-muted); font-weight:700; margin-right:4px;">분류 필터:</span>
-        <button class="pill ranking-pill active" data-filter="all">전체 (8종목)</button>
+        <button class="pill ranking-pill active" data-filter="all">전체 (10종목)</button>
         <button class="pill ranking-pill" data-filter="oversold">낙폭과대 턴어라운드</button>
         <button class="pill ranking-pill" data-filter="new">신규 모멘텀 발굴</button>
         <button class="pill ranking-pill" data-filter="kospi">코스피</button>
@@ -7453,10 +7453,10 @@
   const CORE4_CODES = ['058470', '443060', '0161M0', '010120'];
 
   const DEFAULT_MOMENTUM_CODES = ['005380', '196170', '042700', '240810', '000500'];   // 🚀 주도 순환매 (최대 5) — 12-01 15:20: 삼성전기(손익비 1.59) 편출 → 가온전선(3.36) 신규
-  const DEFAULT_REBOUND_CODES = ['005930', '042660', '007660', '080220', '131290', '015760'];   // 💎 낙폭과대 반등 (최대 5) — 12-01 15:20 후보 풀 확장: 한화오션·이수페타시스·제주반도체·티에스이 신규 편입(S-Oil 편출), 한국전력은 후보 대기
+  const DEFAULT_REBOUND_CODES = ['005930', '042660', '007660', '080220', '131290'];   // 💎 낙폭과대 반등 (최대 5) — 12-01 15:20 후보 풀 확장: 한화오션·이수페타시스·제주반도체·티에스이 신규 편입(S-Oil 편출), 한국전력(1:2.27)은 마스터 풀 후보 대기
   const TURNAROUND_SLOT_CAP = 5;                                                        // 트랙별 정원
 
-  const DEFAULT_TURNAROUND_CODES = ['005380', '196170', '042700', '240810', '000500', '005930', '042660', '007660', '080220', '131290', '015760'];
+  const DEFAULT_TURNAROUND_CODES = ['005380', '196170', '042700', '240810', '000500', '005930', '042660', '007660', '080220', '131290'];
   // 두 트랙 목록과 합산본이 어긋나면(자동 갱신본이 한쪽만 고친 경우) 합산본을 정본으로 재구성한다.
   (function normalizeTurnaroundCodes() {
     const merged = DEFAULT_MOMENTUM_CODES.concat(DEFAULT_REBOUND_CODES)
