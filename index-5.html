@@ -554,7 +554,8 @@
       display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px;
       margin-bottom: 14px; margin-top: 24px;
     }
-    .section-title { font-size: 1.25rem; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+    /* 2026-12-03 사용자 캡처 지적: flex가 인라인 <strong>/텍스트를 좁은 세로 열로 쪼개 모바일에서 제목이 붕괴 → block 고정 */
+    .section-title { font-size: 1.25rem; font-weight: 900; display: block; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.42; }
 
     /* Market Pulse Cards */
     .pulse-grid {
@@ -2120,7 +2121,10 @@
       .pulse-sub { font-size: 0.68rem; line-height: 1.35; }
 
       /* Section Titles */
-      .section-title { font-size: 1.05rem; margin-bottom: 12px; }
+      .section-title { font-size: 1.05rem; margin-bottom: 12px; line-height: 1.45; }
+      .briefing-box { padding: 18px 14px; border-radius: 18px; }
+      .briefing-quote { font-size: 0.9rem !important; font-weight: 700 !important; line-height: 1.72 !important; }
+      .briefing-player-bar { padding: 10px 12px; }
 
       /* Commentary Box */
       .expert-commentary-box { padding: 16px 14px; border-radius: 18px; margin-bottom: 20px; }
@@ -2761,7 +2765,7 @@
       </div>
 
 <!-- 1. Market Sentiment & Global Macro Gauges (PUBLIC) -->
-                <div class="section-title" id="sec-pulse">🌙 12-02(수) 19:50 야간 결산 레이더 (코스피 <strong>5,348.86 +1.22%</strong> 확정 · 외인 <strong>+1조130억</strong> 4일 연속 확정 · 기관 -9,742억 · 19:50 시간외 4대주 <strong>보합</strong> · 야간선물 <strong>822.25 -1.03%</strong> → 익일 혼합 시초 리노 <strong>52,400</strong>·LS <strong>148,700</strong> · 순환매 <strong>주도 5/5 · 반등 5/5</strong> 유지)</div>
+                <div class="section-title" id="sec-pulse">🌙 12-02(수) 19:50 야간 결산 레이더 <span style="font-size:0.82rem; color:var(--text-sub); font-weight:700;">(코스피 <strong>5,348.86 +1.22%</strong> 확정 · 야간선물 <strong>822.25 -1.03%</strong> · 순환매 주도 5/5·반등 5/5 유지)</span></div>
         <div class="pulse-grid">
       <div class="pulse-card">
         <div class="pulse-lbl"><span>🇰🇷 코스피 12-02 확정 마감</span><span>KOSPI CLOSE</span></div>
@@ -2915,58 +2919,54 @@
       <div class="gap-footnote">※ 호가 단위는 한국거래소 기준(2천원 미만 1원 · 5천원 미만 5원 · 2만원 미만 10원 · 5만원 미만 50원 · 20만원 미만 100원 · 50만원 미만 500원 · 50만원 이상 1,000원)으로 자동 정렬했습니다. 기존 손절선·목표가를 야간선물 등락률만큼 단순 비례(베타 1.0) 환산한 참고치이며, 종목별 베타·수급·공시 갭은 반영되지 않습니다. 실제 주문 전 호가창과 함께 확인하십시오. <strong>[📊 프리마켓 실측 대입]</strong>은 08:00 장전 NXT 실측 체결가를 종목별로 그대로 쓰고(손절선·목표가는 기존 기준 유지), 미체결 종목만 야간선물 환산치로 대체합니다. <strong>[🌙 시간외 모멘텀 반영]</strong>은 19:50 시간외 등락률(정규장 종가 대비)과 야간선물 등락률을 50:50으로 혼합해 예상 시초가를 만들고, 시간외 데이터가 없는 종목만 야간선물 100%로 환산합니다. 슬라이더를 움직이거나 [최신 야간선물]·[0% 기준가]를 누르면 일괄 환산 모드로 돌아옵니다.</div>
     </div>
 
-    <!-- 2. NEW KILLER FEATURE: 30초 장전 모닝 브리핑 룸 (Audio TTS & 4대 핵심) -->
-        <div class="section-title" id="sec-briefing">
-📢 윤스트롱 실전 핵심 브리핑 룸 (12-02 수요일 19:50 야간 결산 레이더 — 코스피 <strong>5,348.86 +1.22%</strong> 확정 · 외인 <strong>+1조130억</strong> 4일 연속 확정 · 19:50 시간외 4대주 보합 · 야간선물 <strong>822.25 -1.03%</strong> · 순환매 주도 5/5·반등 5/5 유지)</div>
+    <!-- 2. NEW KILLER FEATURE: 30초 야간 결산 브리핑 룸 (Audio TTS & 4대 핵심) -->
+        <div class="section-title" id="sec-briefing">📢 윤스트롱 실전 핵심 브리핑 룸 <span style="font-size:0.82rem; color:var(--text-sub); font-weight:700;">(12-02 19:50 야간 결산)</span></div>
     <div class="briefing-box">
+      <!-- 라이브 요약 바: 모바일에서 배지 → 요약으로 자연 줄바꿈 (flex-wrap 필수) -->
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span class="tag tag-highlight" style="background:#16a34a; color:#fff;">● LIVE 12-02 WEDNESDAY NIGHT RADAR (3/4)</span>
-          <span style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">코스피 <strong>5,348.86(+1.22%)</strong> 확정 · 외인 <strong>+1조130억</strong>(4일 연속)·기관 <strong>-9,742억</strong> · 19:50 시간외 4대주 <strong>보합</strong> · 야간선물 <strong>822.25(-1.03%)</strong></span>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex:1 1 100%; min-width:0;">
+          <span class="tag tag-highlight" style="background:#16a34a; color:#fff; white-space:nowrap;">● LIVE 12-02 야간 결산 (3/4)</span>
+          <div class="live-sound-wave" id="soundWave">
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+          </div>
         </div>
-        <div class="live-sound-wave" id="soundWave">
-          <div class="wave-bar"></div>
-          <div class="wave-bar"></div>
-          <div class="wave-bar"></div>
-          <div class="wave-bar"></div>
+        <div style="font-size:0.78rem; color:var(--text-muted); font-weight:700; line-height:1.7; flex:1 1 100%; min-width:0; word-break:keep-all;">
+          코스피 <strong>5,348.86(+1.22%)</strong> 확정 · 외인 <strong>+1조130억</strong> 4일 연속 · 19:50 시간외 4대주 <strong>보합</strong> · 야간선물 <strong>822.25(-1.03%)</strong>
         </div>
       </div>
 
-      <div style="font-size:1.02rem; font-weight:900; margin-bottom:14px; color:var(--text);">
-        "12월 2일 수요일, 장전 레이더입니다. 간밤 미국은 나스닥 1.31퍼센트, 필라델피아 반도체 4.71퍼센트 급등했고, 브이아이엑스는 19.26으로 20선 아래로 내려왔습니다. 코스피200 야간선물은 840.05로 2.38퍼센트 올라 6시에 마감했고, 코스피 이론 시초는 5,410입니다. 오전 8시 6분 프리마켓에서는 18종목 가운데 17종목이 상승했습니다. 엘에스일렉트릭 148,600원 5.17퍼센트, 가온전선 4.85퍼센트, 이수페타시스 4.10퍼센트, 티에스이 3.76퍼센트, 삼성전기 3.72퍼센트로 갭업이 확인됩니다. 4대 핵심주는 리노공업 54,700원 2.82퍼센트, 에이치디현대마린솔루션 188,300원 0.86퍼센트, 네오사피엔스는 미체결입니다. 어제 확정 수급은 외국인 9,598억원 3일 연속 순매수, 기관은 4,367억원 순매도였습니다. 오늘 가장 위험한 것은 시초 갭업 추격입니다. 5,410 이상 과열 갭에서는 신규 매수를 금지하고, 5,350에서 5,410 사이 갭 소화를 확인한 뒤 지지선이 가까운 종목만 3분의 1로 나눠 접근하십시오. 리노공업 재진입 기준 20일선은 49,660원으로 변동이 없습니다."
+      <!-- 🎧 음성 대본: 아래 briefingText에서 syncBriefingQuote()가 자동 주입 — 회차 잔존 텍스트 방지 -->
+      <div id="briefingQuoteText" class="briefing-quote" style="font-size:1.02rem; font-weight:900; margin-bottom:14px; color:var(--text); line-height:1.75; word-break:keep-all; overflow-wrap:anywhere;">
+        “12월 2일 수요일, 야간 결산 레이더입니다. 코스피는 5,348.86으로 1.22퍼센트 오르며 마감했고, 확정 수급은 외국인 1조 130억원 4일 연속 순매수, 기관은 9,742억원 순매도였습니다. 19시 50분 시간외에서 4대 핵심주는 보합권이었습니다. 리노공업 52,700원에서 52,600원, 엘에스일렉트릭 149,400원에서 149,500원, 에이치디현대마린솔루션 186,500원, 네오사피엔스 5,290원입니다. 코스피200 야간선물은 822.25로 1.03퍼센트 하락했습니다. 12월 3일 혼합 예상 시초는 리노공업 52,400원, 엘에스일렉트릭 148,700원, 에이치디현대 185,500원, 네오사피엔스 5,260원입니다. 순환매 주도 5선과 반등 5선은 전원 손익비 1대2를 통과해 그대로 유지됐고, 삼성중공업이 2회차 추적에 들어갑니다. 리노공업 재진입 기준 20일선은 49,525원으로 내려왔습니다. 제주반도체는 6.53퍼센트 하락해 20일선 53,600원까지 1.5퍼센트만 남았으니 신규 추격은 금지입니다. 12월 3일은 야간선물 하락분을 반영한 갭다운 출발에서 5,307.91 사수 여부가 첫 판정입니다.”
       </div>
 
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; font-size:0.82rem; color:var(--text-sub); line-height:1.6;">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; font-size:0.82rem; color:var(--text-sub); line-height:1.65;">
         <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px;">
-          <strong style="color:var(--success); font-size:0.88rem;">1. 간밤 미장 + 야간선물 최종 마감</strong><br><br>
-          다우 <strong>50,935.33(+0.22%)</strong> · S&amp;P500 <strong>7,404.20(+0.81%)</strong> · 나스닥 <strong>24,800.05(+1.31%)</strong> · <strong>필라델피아 반도체 9,883.19(+4.71%)</strong> · VIX <strong>19.26(-12.30%)</strong> · CNN 공포탐욕 <strong>34.97(공포, 전일 29.09)</strong><br>
-          코스피200 야간선물 <strong>840.05(+19.55 · +2.38%)</strong> · 시 821.75 / 고 <strong>840.75</strong> / 저 820.30 · 주간 종가 820.50 · <strong>26,314계약</strong> 06:00 마감 → <strong>이론 시초 5,410</strong><br>
-          원/달러 하나은행 <strong>1,329.00원</strong>(07:31) · 미국 10년물 <strong>5.054%(+2.66%)</strong> · WTI 86.33(-0.09%) · 금 3,632달러<br>
-          <span style="color:var(--warning); font-weight:800;">⚠️ 금리 5%대 재진입은 성장주에는 부담 — 갭업 뒤 되돌림의 빌미가 될 수 있습니다.</span>
+          <strong style="color:var(--success); font-size:0.88rem;">1. 12-02 정규장 확정 &amp; 야간선물·글로벌</strong><br><br>
+          코스피 <strong>5,348.86(+1.22%)</strong> · 시 5,383.17 / 고 5,461.10 / 저 <strong>5,307.91</strong> · 코스닥 <strong>732.20(+0.07%)</strong><br>
+          확정 수급: 외인 <strong style="color:var(--success);">+1조130억 (4일 연속)</strong> · 기관 -9,742억 · 개인 -9,250억<br>
+          야간선물 <strong>822.25(-1.03%)</strong> vs 주간 830.80 · 나스닥100 선물 <strong>-1.03%</strong> · VIX <strong>19.73</strong> · 원/달러 <strong>1,328.30원</strong><br>
+          <span style="color:var(--warning); font-weight:800;">⚠️ 야간 하락 반영 = 12-03 갭다운 출발이 기본값(혼합 약 5,294) — 5,307.91 사수가 1차 판정</span>
         </div>
         <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px;">
-          <strong style="color:var(--accent); font-size:0.88rem;">2. 4대 집중 전략주 — 08:06 프리마켓 실측</strong><br><br>
-          ① LS ELECTRIC <strong style="color:var(--success);">141,300(+7.21%) → 148,600(+5.17%)</strong> · 지지 123,000 / 2차 목표 160,600 (1:1.05) · <strong>트레일링·추격 금지</strong><br>
-          ② 네오사피엔스 <strong>5,360(+3.88%) → 미체결</strong> · 지지 5,100 / 목표 6,090 (1:2.81) · <strong>신규 진입 금지 유지</strong>(보호예수)<br>
-          ③ 리노공업 <strong style="color:var(--success);">53,200(-1.66%) → 54,700(+2.82%)</strong> · 지지 52,100 / 목표 57,700 (1:4.09) · <strong>보유 0주 · 재진입 20일선 49,660원(변동 없음)</strong><br>
-          ④ HD현대마린 <strong style="color:var(--success);">186,700(-2.40%) → 188,300(+0.86%)</strong> · 지지 177,900 / 목표 197,500 (1:1.23) — <strong>목표까지 5.8%, 보유자 분할 익절</strong>
+          <strong style="color:var(--accent); font-size:0.88rem;">2. 4대 집중 전략주 — 19:50 시간외 → 혼합 시초</strong><br><br>
+          ① 리노공업 <strong>52,600(-0.19%)</strong> → 혼합 <strong>52,400</strong> · 🔁 재진입 20일선 <strong>49,525</strong> (지지 49,500 / 목표 57,700 · 1:1.56)<br>
+          ② HD현대마린 <strong>186,400(-0.05%)</strong> → 혼합 <strong>185,500</strong> · 목표 197,500까지 +5.9% — <strong>보유자 분할 익절</strong><br>
+          ③ LS ELECTRIC <strong>149,500(+0.07%)</strong> → 혼합 <strong>148,700</strong> · <strong>트레일링 · 추격 금지</strong><br>
+          ④ 네오사피엔스 <strong>5,290(0.00%)</strong> → 혼합 <strong>5,260</strong> · <strong style="color:var(--danger);">⛔ 신규 진입 금지</strong>(보호예수)
         </div>
         <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px;">
-          <strong style="color:var(--warning); font-size:0.88rem;">3. 순환매 10선 — 🚀 5/5 · 💎 5/5 (편출 0 · 확정 종가 전원 1:2)</strong><br><br>
-          <strong>🚀 주도</strong> ① 현대차 89점 280,000(-0.36%) 프리 284,500(+1.61%) · 273,500 / 308,000 (1:4.31) ② 한미반도체 87점 173,400(+2.97%) 프리 178,900(+3.17%) · 166,400 / 191,000 (1:2.51) ③ 알테오젠 86점 190,800(-1.60%) 프리 192,700(+1.00%) · 185,900 / 213,500 (1:4.63) ④ 원익IPS 85점 73,500(-0.81%) 프리 미체결 · 71,700 / 84,300 (1:6.00) ⑤ 가온전선 79점 247,500(+2.27%) 프리 259,500(+4.85%) · 214,000 / 360,000 (1:3.36)<br>
-          <strong>💎 반등</strong> ⑥ 삼성전자 78점 193,200(+1.10%) 프리 197,000(+1.97%) · 181,200 / 228,000 (1:2.90) ⑦ 한화오션 77점 48,200(+3.54%) 프리 49,300(+2.28%) · <strong>45,800</strong> / 56,000 (1:3.25) ⑧ 이수페타시스 76점 78,100(+2.90%) 프리 81,300(+4.10%) · 75,000 / 95,000 (1:5.45) ⑨ 제주반도체 74점 57,300(+2.32%) 프리 미체결 · 54,000 / 69,000 (1:3.55) ⑩ 티에스이 73점 175,500(+2.75%) 프리 182,100(+3.76%) · <strong>164,100</strong> / 269,000 (1:8.20)<br>
-          <span style="color:var(--danger); font-weight:800;">→ 프리마켓 갭 반영 시 1:2 유지 5종목(현대차·알테오젠·이수페타시스·티에스이·가온전선) · 미달 3(한미·삼성전자·한화오션) — <strong>갭업 추격 금지</strong></span><br>
-          <span style="color:var(--accent); font-weight:800;">🆕 신규 편입 3회차: 가온전선 1:3.36 · 한화오션 1:3.55→1:3.25 · 이수페타시스 1:5.45 · 제주반도체 1:3.55 · 티에스이 1:3.28→1:8.20 (이번 회차 추적 졸업)</span>
+          <strong style="color:var(--warning); font-size:0.88rem;">3. 순환매 10선 — 🚀 5/5 · 💎 5/5 (전원 1:2 통과 · 타이트 스탑 2% 보정)</strong><br><br>
+          <strong>🚀 주도 5선</strong> · 현대차 <strong>1:3.00</strong> · 알테오젠 <strong>1:2.88</strong> · 원익IPS <strong>1:7.87</strong> · 가온전선 <strong>1:4.40</strong> · 삼성중공업 <strong>1:5.34</strong> <span style="color:var(--accent); font-weight:800;">🆕 2/3회차</span><br>
+          <strong>💎 반등 5선</strong> · 삼성전자 <strong>1:9.31</strong> <span style="color:var(--warning); font-weight:800;">⚠️타이트 1.6%</span> · 한화오션 <strong>1:5.00</strong> · 이수페타시스 <strong>1:6.18</strong> · 제주반도체 <strong>1:13.42</strong> <span style="color:var(--warning); font-weight:800;">⚠️타이트 1.5%</span> · 티에스이 <strong>1:5.37</strong><br>
+          <span style="color:var(--text-muted); font-weight:700;">편출·편입 0 · 10선 모두 확정 종가 기준 1:2 이상 유지</span>
         </div>
-        <div style="background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px;">
-          <strong style="color:var(--warning); font-size:0.88rem;">4. 12-02(수) 시나리오 — 이론 시초 5,410 · 지지 5,284.58 / 저항 5,393.06</strong><br><br>
-          <span style="color:var(--accent); font-weight:800;">야간선물 +2.38%(26,314계약) + 미장 반도체 +4.71% + 프리마켓 17종목 상승 = 갭업 우위, 다만 금리 5.05%·공포탐욕 34.97은 부담</span><br>
-          <span style="color:var(--success); font-weight:800;">A. 5,410 안팎 출발 후 5,450 확장 (40%)</span> — 외인 4일 연속 + 반도체 지속<br>
-          <span style="color:var(--warning); font-weight:800;">B. 5,350~5,410 갭 소화 박스 (40%)</span> — 시초 추격 금지, 5,350 눌림에서만 1/3 분할<br>
-          <span style="color:var(--danger); font-weight:800;">C. 5,284.58(전일 종가) 이탈 → 실패 갭 (20%)</span> — 신규 진입 보류·보유 축소<br>
-          <span style="color:var(--accent); font-weight:800;">대응선: 리노 52,100(재진입 49,660) · HD 177,900 · LS 123,000 · 네오 5,100 · 현대차 273,500 · 한미 166,400 · 알테오젠 185,900 · 원익IPS 71,700 · 가온전선 214,000 · 삼성전자 181,200 · 한화오션 45,800 · 이수페타시스 75,000 · 제주반도체 54,000 · 티에스이 164,100</span><br>
-          <span style="color:var(--accent); font-weight:800;">실전 룰: <strong>시초 추격·시초 손절 금지</strong> · 트레일링 종목 신규 진입 금지 · 다음 갱신 <strong>12-03 08:00 장전 레이더</strong></span>
-        </div>
+      </div>
+      <div style="margin-top:12px; padding:12px 14px; background:var(--surface-sub); border:1px solid var(--border); border-radius:14px; font-size:0.8rem; color:var(--text-sub); line-height:1.7; word-break:keep-all;">
+        <strong style="color:var(--accent);">📌 12-03(목) 실전 룰</strong> · 갭다운 출발 → <strong>5,307.91 사수</strong>가 1차, 이탈 시 5,284.58 · <strong>시초 추격·시초 손절 금지</strong> · 트레일링(LS·HD·제주반도체 등) 신규 진입 금지 · 다음 갱신 <strong>12-03 08:00 장전 레이더</strong>
       </div>
     </div>
       <div class="briefing-player-bar">
@@ -12142,6 +12142,13 @@
     let audioCurrentRate = 1.1;
     let ttsKeepAliveTimer = null;
 const briefingText = "12월 2일 수요일, 야간 결산 레이더입니다. 코스피는 5,348.86으로 1.22퍼센트 오르며 마감했고, 확정 수급은 외국인 1조 130억원 4일 연속 순매수, 기관은 9,742억원 순매도였습니다. 19시 50분 시간외에서 4대 핵심주는 보합권이었습니다. 리노공업 52,700원에서 52,600원, 엘에스일렉트릭 149,400원에서 149,500원, 에이치디현대마린솔루션 186,500원, 네오사피엔스 5,290원입니다. 코스피200 야간선물은 822.25로 1.03퍼센트 하락했습니다. 12월 3일 혼합 예상 시초는 리노공업 52,400원, 엘에스일렉트릭 148,700원, 에이치디현대 185,500원, 네오사피엔스 5,260원입니다. 순환매 주도 5선과 반등 5선은 전원 손익비 1대2를 통과해 그대로 유지됐고, 삼성중공업이 2회차 추적에 들어갑니다. 리노공업 재진입 기준 20일선은 49,525원으로 내려왔습니다. 제주반도체는 6.53퍼센트 하락해 20일선 53,600원까지 1.5퍼센트만 남았으니 신규 추격은 금지입니다. 12월 3일은 야간선물 하락분을 반영한 갭다운 출발에서 5,307.91 사수 여부가 첫 판정입니다.";
+    // 음성 대본 인용문은 briefingText 단일 소스에서 자동 반영 — 회차 자동 갱신본이 대본만 바꿔도 구형 텍스트가 남지 않는다.
+    (function syncBriefingQuote() {
+      var el = document.getElementById("briefingQuoteText");
+      if (!el || typeof briefingText !== "string") return;
+      var txt = briefingText.trim();
+      if (txt) el.textContent = "\u201C" + txt + "\u201D";
+    })();
     function formatAudioTime(sec) {
       sec = Math.max(0, Math.floor(sec || 0));
       const m = Math.floor(sec / 60);
