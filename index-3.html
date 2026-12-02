@@ -1091,6 +1091,13 @@
     .track-badge.round-delta.target { border-color: rgba(168,85,247,0.45); background: rgba(168,85,247,0.12); color: #a855f7; }
     .track-badge.round-delta.track { border-color: rgba(99,102,241,0.45); background: rgba(99,102,241,0.12); color: #6366f1; }
     .track-badge.round-delta.status { border-color: rgba(148,163,184,0.5); background: var(--surface-sub); color: var(--text-sub); }
+    /* ⚠️ 타이트 스탑 — 지지선까지 2% 미만(손익비 분모 착시 방지) */
+    .track-badge.tight-stop { border-color: rgba(245,158,11,0.8); background: rgba(245,158,11,0.18); color: #fbbf24; box-shadow: 0 0 0 1px rgba(245,158,11,0.25) inset; animation: tightStopPulse 2.6s ease-in-out infinite; }
+    @keyframes tightStopPulse {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(245,158,11,0.25) inset; }
+      50% { box-shadow: 0 0 9px rgba(245,158,11,0.6); }
+    }
+    .core4-delta-row.tight-stop-row { margin: 2px 0 2px; }
 
     .round-delta-bar {
       display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
@@ -1309,7 +1316,8 @@
       .led-dot, .led-bar, .led-bar::after, .led-title::before, .led-focus,
       .market-pulse-bar::before, #sec-cash-reinvest::before, #sec-gap-adjust::before,
       .stock-card[data-rank="1"]::before, .stock-card[data-rank="2"]::before, .stock-card[data-rank="3"]::before,
-      .gap-badge.danger::before, .gap-badge.ok::before, .gap-badge.warn::before {
+      .gap-badge.danger::before, .gap-badge.ok::before, .gap-badge.warn::before,
+      .track-badge.tight-stop {
         animation: none !important;
       }
     }
@@ -2461,7 +2469,7 @@
       <div class="ticker-item"><span>순환매 10선 (주도 5/5 · 반등 5/5)</span> <span class="c-success"><strong>변동 0</strong> — 전원 1:2 통과 유지 · <strong>삼성중공업 2/3회차</strong>(1:3.78 → 1:5.34) · 후보 대기 <strong>한미반도체 1:3.32 · S-Oil 1:3.00</strong></span></div>
       <div class="ticker-item"><span>수급 (12-02 확정)</span> <span class="c-success">코스피 <strong>외인 +1조130억 4일 연속</strong> · 기관 -9,742억 · 개인 -9,250억 / 코스닥 외인 +1,857억·기관 -1,396억</span></div>
       <div class="ticker-item"><span>환율</span> <span class="c-warning">원/달러 <strong>1,328.30원</strong>(-0.08 · -0.01%) — 야간 보합권, 1,320원대 유지</span></div>
-      <div class="ticker-item"><span>🚨 제주반도체 경계</span> <span class="c-warning"><strong>-6.53%</strong> 종가가 당일 저가(54,400원) · 20일선 <strong>53,600원</strong>까지 1.5% — 1:18.25는 타이트 스탑 기계값, <strong>신규 추격 금지</strong></span></div>
+      <div class="ticker-item"><span>🚨 제주반도체 경계</span> <span class="c-warning"><strong>-6.53%</strong> 종가가 당일 저가(54,400원) · 20일선 <strong>53,600원</strong>까지 1.5% — <strong>⚠️ 타이트 스탑</strong> · 손익비는 2% 손절 폭 보정 <strong>1:13.42</strong>(원값 1:18.25) · <strong>신규 추격 금지</strong></span></div>
       <div class="ticker-item"><span>다음 자동 갱신</span> <span class="c-success">12-03(목) <strong>08:00 장전 레이더</strong>(종목별 확정 수급 재조회) → 12-05(토) 09:00 주말 결산</span></div>
         </div>
   </div>
@@ -2773,7 +2781,7 @@
       <div class="pulse-card">
         <div class="pulse-lbl"><span>순환매 10선 (🚀 5/5 · 💎 5/5)</span><span>MOMENTUM + REBOUND</span></div>
         <div class="pulse-val c-success">10/10 · 변동 0</div>
-        <div class="pulse-sub c-success">🚀 <strong>현대차 1:3.00 · 알테오젠 1:2.88 · 원익IPS 1:7.87 · 가온전선 1:4.40 · 삼성중공업 1:5.34(2/3회차)</strong> / 💎 <strong>삼성전자 1:11.93 · 한화오션 1:5.00 · 이수페타시스 1:6.18 · 제주반도체 1:18.25(타이트) · 티에스이 1:5.37</strong> — <strong>편출·편입 0</strong>, 공석 <strong>0자리</strong>. 후보 대기 한미반도체(1:3.32)·S-Oil(1:3.00).</div>
+        <div class="pulse-sub c-success">🚀 <strong>현대차 1:3.00 · 알테오젠 1:2.88 · 원익IPS 1:7.87 · 가온전선 1:4.40 · 삼성중공업 1:5.34(2/3회차)</strong> / 💎 <strong>삼성전자 1:9.31(2%보정) · 한화오션 1:5.00 · 이수페타시스 1:6.18 · 제주반도체 1:13.42(⚠️타이트) · 티에스이 1:5.37</strong> — <strong>편출·편입 0</strong>, 공석 <strong>0자리</strong>. 후보 대기 한미반도체(1:3.32)·S-Oil(1:3.00).</div>
       </div>
     </div>
       <!-- 코스피 vs 코스닥 차별화 진단 패널 -->
@@ -2822,7 +2830,7 @@
         </div>
         <div class="comm-point">
           <h4>📌 팩트 2. 순환매 10선 전원 1:2 통과 — 편출·편입 0, 삼성중공업 2/3회차</h4>
-          <p>종가 기준으로 다시 재니 <strong>주도 5선</strong>(현대차 1:3.00 · 알테오젠 1:2.88 · 원익IPS 1:7.87 · 가온전선 1:4.40 · 삼성중공업 1:5.34)과 <strong>반등 5선</strong>(삼성전자 1:11.93 · 한화오션 1:5.00 · 이수페타시스 1:6.18 · 제주반도체 1:18.25 · 티에스이 1:5.37)이 <strong>모두 1:2를 넘었습니다</strong>. 가격이 지지선 쪽으로 내려온 덕에 손익비는 대부분 개선됐습니다. <strong>한미반도체(1:3.32)·S-Oil(1:3.00)</strong>도 1:2를 회복했지만 정원 5/5가 차 있어 <strong>후보 대기</strong>입니다.</p>
+          <p>종가 기준으로 다시 재니 <strong>주도 5선</strong>(현대차 1:3.00 · 알테오젠 1:2.88 · 원익IPS 1:7.87 · 가온전선 1:4.40 · 삼성중공업 1:5.34)과 <strong>반등 5선</strong>(삼성전자 1:9.31 · 한화오션 1:5.00 · 이수페타시스 1:6.18 · 제주반도체 1:13.42 · 티에스이 1:5.37)이 <strong>모두 1:2를 넘었습니다</strong>. 가격이 지지선 쪽으로 내려온 덕에 손익비는 대부분 개선됐습니다. <strong>삼성전자(손절 폭 1.6%)·제주반도체(1.5%)</strong>는 지지선이 워낙 가까워 <strong>⚠️ 타이트 스탑</strong>으로 표시하고 손익비를 <strong>최소 2% 손절 폭 기준</strong>으로 보정했습니다(1:11.93 → 1:9.31 · 1:18.25 → 1:13.42). <strong>한미반도체(1:3.32)·S-Oil(1:3.00)</strong>도 1:2를 회복했지만 정원 5/5가 차 있어 <strong>후보 대기</strong>입니다.</p>
         </div>
         <div class="comm-point">
           <h4>📌 실전 룰. 12-03(목) — 갭다운 출발, 5,307.91 사수 여부가 1차 판정</h4>
@@ -4032,7 +4040,7 @@
 - 야간선물/글로벌: 코스피200 야간선물 822.25 (-1.03%) vs 주간 종가 830.80 · S&P500 선물 -0.24% · 나스닥100 선물 -1.03% · VIX 19.73(+2.44%) · 원/달러 1,328.30
 - 4대주 확정 종가: 리노 52,700(-2.41%) 1:1.56(보유 0주·재진입 20일선 49,525) · LS 149,400(+3.97%) 1:0.76 트레일링 · HD 186,500(-0.80%) 1:1.69(보유자 분할 익절) · 네오 5,290(+0.57%) 1:3.48(신규 진입 금지)
 - 순환매 10선(주도 5/5 · 반등 5/5 · 변동 0): 주도 ① 현대차 89 ② 알테오젠 86 ③ 원익IPS 85 ④ 가온전선 79 ⑤ 삼성중공업 78(2/3회차) / 반등 ⑥ 삼성전자 78 ⑦ 한화오션 77 ⑧ 이수페타시스 76 ⑨ 제주반도체 74 ⑩ 티에스이 73
-- 지지·목표(실측): 현대차 258,000/308,000(1:3.00) · 알테오젠 179,000/213,500(1:2.88) · 원익IPS 71,000/84,300(1:7.87) · 가온전선 244,000/360,000(1:4.40) · 삼성중공업 15,640/18,050(1:5.34) · 삼성전자 189,200/228,000(1:11.93) · 한화오션 47,000/56,000(1:5.00) · 이수페타시스 74,900/95,000(1:6.18) · 제주반도체 53,600/69,000(1:18.25·타이트) · 티에스이 162,600/269,000(1:5.37)
+- 지지·목표(실측): 현대차 258,000/308,000(1:3.00) · 알테오젠 179,000/213,500(1:2.88) · 원익IPS 71,000/84,300(1:7.87) · 가온전선 244,000/360,000(1:4.40) · 삼성중공업 15,640/18,050(1:5.34) · 삼성전자 189,200/228,000(1:9.31·2%보정) · 한화오션 47,000/56,000(1:5.00) · 이수페타시스 74,900/95,000(1:6.18) · 제주반도체 53,600/69,000(1:13.42·⚠️타이트) · 티에스이 162,600/269,000(1:5.37)
 - 회차 변동: 편출·편입 0(라인업 유지) · 삼성중공업 1/3 → 2/3회차(1:3.78 → 1:5.34) · 손익비 전 종목 재산정(가격이 지지선 쪽으로 회귀) · 리노 재진입 20일선 49,570 → 49,525원
 - 트레일링(신규 추격 금지): 삼성전기 968,000(1:1.62) · SK하이닉스 1,266,000(1:1.80) · 한국항공우주 108,300(1:0.39) · 대한항공 30,750(1:0.94) · 한국전력 26,200(1:1.61) · LS 149,400(1:0.76) · HD 186,500(1:1.69) / 후보 대기: 한미반도체 172,100(1:3.32) · S-Oil 101,800(1:3.00)
 * 12-03 룰: 야간선물 -1.03% 반영 갭다운 출발 · 5,307.91 사수 여부 1차 판정 · 09:00~09:30 시초 추격·시초 손절 금지 · 종가 기준 손익비 1:2 이상만 접근
@@ -4107,10 +4115,10 @@
 3. 원익IPS (85점) 72,500원 -3.20% · 지지 71,000원 / 목표 84,300원 · 1:7.87
 4. 가온전선 (79점) 265,500원 +5.36% · 지지 244,000원 / 목표 360,000원 · 1:4.40 (장중 285,000원)
 5. 삼성중공업 (78점) 16,020원 -2.14% · 지지 15,640원 / 목표 18,050원 · 1:5.34 (주도 · 2/3회차)
-6. 삼성전자 (78점) 192,200원 -1.33% · 지지 189,200원 / 목표 228,000원 · 1:11.93
+6. 삼성전자 (78점) 192,200원 -1.33% · 지지 189,200원 / 목표 228,000원 · 1:9.31 (⚠️ 타이트 스탑 1.6% · 2% 보정)
 7. 한화오션 (77점) 48,500원 -0.41% · 지지 47,000원 / 목표 56,000원 · 1:5.00
 8. 이수페타시스 (76점) 77,700원 -2.51% · 지지 74,900원 / 목표 95,000원 · 1:6.18
-9. 제주반도체 (74점) 54,400원 -6.53% · 지지 53,600원 / 목표 69,000원 · 1:18.25 (타이트 스탑 · 추격 금지)
+9. 제주반도체 (74점) 54,400원 -6.53% · 지지 53,600원 / 목표 69,000원 · 1:13.42 (⚠️ 타이트 스탑 1.5% · 2% 보정 · 추격 금지)
 10. 티에스이 (73점) 179,300원 +0.50% · 지지 162,600원 / 목표 269,000원 · 1:5.37</div>
           </div>
           <div class="share-btn-row">
@@ -7721,6 +7729,101 @@
 };
 
   // =========================================================================
+  // ⚠️ 타이트 스탑 배지 & 최소 2% 손절 폭 보정 (2026-12-02 사용자 승인)
+  //   · 지지선(stopLoss) 실측 가격은 차트 그대로 두고, 현재가 대비 손절 폭이
+  //     2% 미만이면 카드 상단에 '⚠️ 타이트 스탑 (X.X%)' 배지를 붙인다.
+  //   · 손익비 분모만 Math.max(현재가-지지선, 현재가×2%)로 보정해 1:18 같은
+  //     분모 착시·순위 왜곡을 막는다(rrRatio·1:2 통과 판정이 모두 이 값을 쓴다).
+  //   · 회차 자동 갱신본이 들어와도 로드 시 1회 정규화되어 자동 적용된다.
+  //  ※ scheduled-action 보존 규칙 대상 — 상수·함수 삭제·개명 금지
+  // =========================================================================
+  const TIGHT_STOP_MIN_PCT = 2.0;
+
+  function tightStopInfoOf(entry) {
+    if (!entry) return null;
+    const cur = Number(entry.currentPrice) || 0;
+    const sl = Number(entry.stopLoss) || 0;
+    const tgt = Number(entry.target) || 0;
+    if (!(cur > 0) || !(sl > 0) || sl >= cur) return null;
+    const stopPct = (cur - sl) / cur * 100;
+    const realRisk = cur - sl;
+    const effectiveRisk = Math.max(realRisk, cur * TIGHT_STOP_MIN_PCT / 100);
+    const reward = tgt - cur;
+    return {
+      stopPct: stopPct,
+      tight: (stopPct > 0 && stopPct < TIGHT_STOP_MIN_PCT),
+      realRisk: realRisk,
+      effectiveRisk: effectiveRisk,
+      reward: reward,
+      rawRR: realRisk > 0 ? reward / realRisk : 0,
+      correctedRR: effectiveRisk > 0 ? reward / effectiveRisk : 0
+    };
+  }
+
+  function tightStopRound2(v) {
+    return Math.round((Number(v) || 0) * 100) / 100;
+  }
+
+  // 문자열 안의 '1 : 18.25' / '1:18.25' 표기를 보정 손익비로 치환(구분자·공백 유지)
+  function tightStopRewriteRR(value, fromStr, toStr) {
+    const esc = String(fromStr).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp('(1\\s*:\\s*)' + esc + '(?![0-9])', 'g');
+    return String(value).replace(re, function (m, p1) { return p1 + toStr; });
+  }
+
+  function applyTightStopCorrection(entry) {
+    if (!entry) return entry;
+    const info = tightStopInfoOf(entry);
+    if (!info) return entry;
+    if (!info.tight) {
+      if ('tightStop' in entry) { delete entry.tightStop; delete entry.tightStopPct; delete entry.rawRR; }
+      return entry;
+    }
+    const fromStr = Number(info.rawRR).toFixed(2);
+    const toStr = Number(info.correctedRR).toFixed(2);
+    // 카드·계산기·공유 문구가 모두 같은 값을 쓰도록 마스터를 한 번 정규화한다.
+    entry.tightStop = true;
+    entry.tightStopPct = Math.round(info.stopPct * 10) / 10;
+    entry.rawRR = tightStopRound2(info.rawRR);
+    entry.rrRatio = '1 : ' + toStr;
+    if ('rr' in entry) entry.rr = tightStopRound2(info.correctedRR);
+    (function walk(node) {
+      if (!node || typeof node !== 'object') return;
+      Object.keys(node).forEach(function (key) {
+        const v = node[key];
+        if (typeof v === 'string') node[key] = tightStopRewriteRR(v, fromStr, toStr);
+        else if (v && typeof v === 'object') walk(v);
+      });
+    })(entry);
+    return entry;
+  }
+
+  (function normalizeTightStops() {
+    if (typeof TURNAROUND_MASTER_DATA === 'undefined' || !TURNAROUND_MASTER_DATA) return;
+    Object.keys(TURNAROUND_MASTER_DATA).forEach(function (code) {
+      applyTightStopCorrection(TURNAROUND_MASTER_DATA[code]);
+    });
+  })();
+
+  function tightStopBadgeHtml(code) {
+    const d = (typeof TURNAROUND_MASTER_DATA !== 'undefined' && TURNAROUND_MASTER_DATA) ? TURNAROUND_MASTER_DATA[code] : null;
+    if (!d) return '';
+    const info = tightStopInfoOf(d);
+    if (!info || !info.tight) return '';
+    const pctTxt = info.stopPct.toFixed(1);
+    const rawTxt = Number(info.rawRR).toFixed(2);
+    const corTxt = Number(info.correctedRR).toFixed(2);
+    const title = '지지선까지 ' + pctTxt + '%뿐 — 손익비는 최소 ' + TIGHT_STOP_MIN_PCT.toFixed(0) + '% 손절 폭으로 보정(1:' + rawTxt + ' → 1:' + corTxt + ') · 지지선 가격은 실측 그대로';
+    return '<span class="track-badge tight-stop" id="tightStopBadge_' + code + '" title="' + title + '">⚠️ 타이트 스탑 (' + pctTxt + '%)</span>';
+  }
+
+  function tightStopRowHtml(code) {
+    const badge = tightStopBadgeHtml(code);
+    if (!badge) return '';
+    return '<div class="core4-delta-row tight-stop-row">' + badge + '</div>';
+  }
+
+  // =========================================================================
   // 🎯 4 + 5 + 5 구조 단일 소스 (2026-12-01 사용자 승인)
   //   · 4대 핵심주(CORE4_CODES)는 상단 전담 관제 보드 전용 — 하단 순환매 슬롯에서 전면 제외(겹침 ZERO)
   //   · 🚀 주도 순환매 최대 5선 = DEFAULT_MOMENTUM_CODES (외인·기관 수급 + 정배열 모멘텀 추세)
@@ -8094,6 +8197,7 @@
               <div><span class="lbl">손익비</span><strong>${d.rrRatio || '-'}</strong></div>
             </div>
             ${core4RoundDeltaRowHtml(d.code)}
+            ${tightStopRowHtml(d.code)}
             ${core4StateBadgeHtml(d.code)}
             ${getEventBadgesHtml(d.code)}
             <div class="core4-status"><span class="led-dot ${ledCls} sm" aria-hidden="true"></span><span>${badgeText}</span></div>
@@ -9903,7 +10007,7 @@
               <div class="rank-badge" style="position:relative;">${rank}${rank <= 3 ? `<span class="led-dot ${rank === 1 ? 'gold' : (rank === 2 ? 'emerald' : 'blue')} sm" style="position:absolute; top:-3px; right:-3px;" aria-hidden="true"></span>` : ''}</div>
               <div class="stock-info">
                 <div class="stock-title">${s.name} <span class="stock-meta">${s.code} · ${s.market}</span></div>
-                <div style="display:flex; gap:6px; flex-wrap:wrap; margin:5px 0 3px;">${trackBadgeHtml(code, false)}${turnoverStatePill(code)}${entryTrackingBadgeHtml(code)}${roundDeltaBadgeHtml(code)}</div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin:5px 0 3px;">${trackBadgeHtml(code, false)}${turnoverStatePill(code)}${tightStopBadgeHtml(code)}${entryTrackingBadgeHtml(code)}${roundDeltaBadgeHtml(code)}</div>
                 <div style="font-size:0.78rem; color:var(--text-sub);">현재가: ${s.priceStr} (${s.changeStr})</div>
               </div>
               <div class="score-badge">
@@ -10622,7 +10726,7 @@
       oversold: {
         title: "📉 낙폭과대 반등 5선 야간 점검 (5/5 유지 · 제주반도체 -6.53% 경계)",
         metrics: "12-02 정규장 확정 종가 + 실측 지지(20일선·전일저·5일저) / 저항(20일·60일 고점) · 1:2 기준 · 19:50 시간외 보합",
-        desc: "반등 5선은 <strong>삼성전자 192,200원(-1.33%) 1:11.93</strong> · <strong>한화오션 48,500원(-0.41%) 1:5.00</strong> · <strong>이수페타시스 77,700원(-2.51%) 1:6.18</strong> · <strong>제주반도체 54,400원(-6.53%) 1:18.25</strong> · <strong>티에스이 179,300원(+0.50%) 1:5.37</strong>로 <strong>전원 1:2 통과</strong>입니다. 다만 <strong>제주반도체</strong>는 종가가 당일 저가(54,400원)로 밀려 20일선 <strong>53,600원</strong>까지 <strong>1.5%</strong>뿐입니다 — 1:18.25는 타이트 스탑 기준의 기계값이므로 <strong>신규 추격 금지·MA20 안착 확인 후</strong> 접근해야 합니다. <strong>삼성전자</strong>는 189,200원(전일 저점) 사수 시 목표 228,000원까지 구조가 가장 깔끔하고, <strong>티에스이는 지지 162,600원(-9.3%)</strong>으로 손절 폭이 넓은 점을 감안하십시오."
+        desc: "반등 5선은 <strong>삼성전자 192,200원(-1.33%) 1:9.31</strong> · <strong>한화오션 48,500원(-0.41%) 1:5.00</strong> · <strong>이수페타시스 77,700원(-2.51%) 1:6.18</strong> · <strong>제주반도체 54,400원(-6.53%) 1:13.42</strong> · <strong>티에스이 179,300원(+0.50%) 1:5.37</strong>로 <strong>전원 1:2 통과</strong>입니다. 다만 <strong>제주반도체</strong>는 종가가 당일 저가(54,400원)로 밀려 20일선 <strong>53,600원</strong>까지 <strong>1.5%</strong>뿐입니다 — <strong>⚠️ 타이트 스탑</strong>이라 손익비는 2% 손절 폭으로 보정한 1:13.42(원값 1:18.25)이며, <strong>신규 추격 금지·MA20 안착 확인 후</strong> 접근해야 합니다. <strong>삼성전자</strong>는 189,200원(전일 저점) 사수 시 목표 228,000원까지 구조가 가장 깔끔하고, <strong>티에스이는 지지 162,600원(-9.3%)</strong>으로 손절 폭이 넓은 점을 감안하십시오."
       },
       new: {
         title: "🚀 주도 순환매 5선 야간 점검 (5/5 유지 · 삼성중공업 2/3회차)",
@@ -11900,7 +12004,7 @@
 - 야간선물/글로벌: 코스피200 야간선물 822.25 (-1.03%) vs 주간 종가 830.80 · S&P500 선물 -0.24% · 나스닥100 선물 -1.03% · VIX 19.73(+2.44%) · 원/달러 1,328.30
 - 4대주 확정 종가: 리노 52,700(-2.41%) 1:1.56(보유 0주·재진입 20일선 49,525) · LS 149,400(+3.97%) 1:0.76 트레일링 · HD 186,500(-0.80%) 1:1.69(보유자 분할 익절) · 네오 5,290(+0.57%) 1:3.48(신규 진입 금지)
 - 순환매 10선(주도 5/5 · 반등 5/5 · 변동 0): 주도 ① 현대차 89 ② 알테오젠 86 ③ 원익IPS 85 ④ 가온전선 79 ⑤ 삼성중공업 78(2/3회차) / 반등 ⑥ 삼성전자 78 ⑦ 한화오션 77 ⑧ 이수페타시스 76 ⑨ 제주반도체 74 ⑩ 티에스이 73
-- 지지·목표(실측): 현대차 258,000/308,000(1:3.00) · 알테오젠 179,000/213,500(1:2.88) · 원익IPS 71,000/84,300(1:7.87) · 가온전선 244,000/360,000(1:4.40) · 삼성중공업 15,640/18,050(1:5.34) · 삼성전자 189,200/228,000(1:11.93) · 한화오션 47,000/56,000(1:5.00) · 이수페타시스 74,900/95,000(1:6.18) · 제주반도체 53,600/69,000(1:18.25·타이트) · 티에스이 162,600/269,000(1:5.37)
+- 지지·목표(실측): 현대차 258,000/308,000(1:3.00) · 알테오젠 179,000/213,500(1:2.88) · 원익IPS 71,000/84,300(1:7.87) · 가온전선 244,000/360,000(1:4.40) · 삼성중공업 15,640/18,050(1:5.34) · 삼성전자 189,200/228,000(1:9.31·2%보정) · 한화오션 47,000/56,000(1:5.00) · 이수페타시스 74,900/95,000(1:6.18) · 제주반도체 53,600/69,000(1:13.42·⚠️타이트) · 티에스이 162,600/269,000(1:5.37)
 - 회차 변동: 편출·편입 0(라인업 유지) · 삼성중공업 1/3 → 2/3회차(1:3.78 → 1:5.34) · 손익비 전 종목 재산정(가격이 지지선 쪽으로 회귀) · 리노 재진입 20일선 49,570 → 49,525원
 - 트레일링(신규 추격 금지): 삼성전기 968,000(1:1.62) · SK하이닉스 1,266,000(1:1.80) · 한국항공우주 108,300(1:0.39) · 대한항공 30,750(1:0.94) · 한국전력 26,200(1:1.61) · LS 149,400(1:0.76) · HD 186,500(1:1.69) / 후보 대기: 한미반도체 172,100(1:3.32) · S-Oil 101,800(1:3.00)
 * 12-03 룰: 야간선물 -1.03% 반영 갭다운 출발 · 5,307.91 사수 여부 1차 판정 · 09:00~09:30 시초 추격·시초 손절 금지 · 종가 기준 손익비 1:2 이상만 접근
@@ -11964,10 +12068,10 @@
 3. 원익IPS (85점) 72,500원 -3.20% · 지지 71,000원 / 목표 84,300원 · 1:7.87
 4. 가온전선 (79점) 265,500원 +5.36% · 지지 244,000원 / 목표 360,000원 · 1:4.40 (장중 285,000원)
 5. 삼성중공업 (78점) 16,020원 -2.14% · 지지 15,640원 / 목표 18,050원 · 1:5.34 (주도 · 2/3회차)
-6. 삼성전자 (78점) 192,200원 -1.33% · 지지 189,200원 / 목표 228,000원 · 1:11.93
+6. 삼성전자 (78점) 192,200원 -1.33% · 지지 189,200원 / 목표 228,000원 · 1:9.31 (⚠️ 타이트 스탑 1.6% · 2% 보정)
 7. 한화오션 (77점) 48,500원 -0.41% · 지지 47,000원 / 목표 56,000원 · 1:5.00
 8. 이수페타시스 (76점) 77,700원 -2.51% · 지지 74,900원 / 목표 95,000원 · 1:6.18
-9. 제주반도체 (74점) 54,400원 -6.53% · 지지 53,600원 / 목표 69,000원 · 1:18.25 (타이트 스탑 · 추격 금지)
+9. 제주반도체 (74점) 54,400원 -6.53% · 지지 53,600원 / 목표 69,000원 · 1:13.42 (⚠️ 타이트 스탑 1.5% · 2% 보정 · 추격 금지)
 10. 티에스이 (73점) 179,300원 +0.50% · 지지 162,600원 / 목표 269,000원 · 1:5.37`;
 
 
