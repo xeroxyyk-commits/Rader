@@ -3473,6 +3473,24 @@
 
 </div>
 
+      </div>
+
+    <!-- Toolbar: Search & Filter with PC Shortcut -->
+    <div class="toolbar-card">
+      <div class="search-box">
+        <span style="font-size:1.1rem;">🔍</span>
+        <input type="text" id="stockSearch" class="search-input" placeholder="종목명 또는 코드 검색 (예: 리노공업, HD현대마린솔루션, 네오사피엔스, LS ELECTRIC, 현대차...)">
+        <span class="pc-kbd-hint">PC: Ctrl+K</span>
+      </div>
+      <div class="filter-pills" id="rankingFilterPills">
+        <span style="font-size:0.75rem; color:var(--text-muted); font-weight:700; margin-right:4px;">분류 필터:</span>
+        <button class="pill ranking-pill active" data-filter="all">전체 (10종목)</button>
+        <button class="pill ranking-pill" data-filter="oversold">낙폭과대 턴어라운드</button>
+        <button class="pill ranking-pill" data-filter="new">신규 모멘텀 발굴</button>
+        <button class="pill ranking-pill" data-filter="kospi">코스피</button>
+        <button class="pill ranking-pill" data-filter="kosdaq">코스닥/소부장</button>
+      </div>
+
       <!-- 분류별 차별화 진단 요약 배너 (낙폭과대 / 신규발굴 / 코스피 / 코스닥) -->
       <div id="rankingDiffDiagnosisBox" style="margin-top:12px; background:var(--surface-sub); border:1px solid var(--border); border-radius:12px; padding:12px 14px; font-size:0.79rem; line-height:1.55; color:var(--text-sub);">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:4px;">
