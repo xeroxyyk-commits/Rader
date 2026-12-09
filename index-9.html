@@ -11042,6 +11042,9 @@
       return stressStockData[code] || refreshStressFromMaster(code) || stressStockData['058470'] || null;
     }
 
+    // ※ scaleStockData — 마스터에서 파생되는 단일 소스 사전(구형 정적 단가 하드코딩 금지).
+    //    (누락 시 refreshScaleFromMaster가 ReferenceError로 죽어 전 모듈 동적 렌더가 멈춤 → 12-10 복구)
+    let scaleStockData = {};
     function refreshScaleFromMaster(code) {
       const m = (typeof TURNAROUND_MASTER_DATA !== 'undefined') ? TURNAROUND_MASTER_DATA[code] : null;
       if (!m) return null;
