@@ -15316,6 +15316,83 @@
       if (d) d.innerHTML = info.desc;
     }
 
+    const DEFAULT_PORTFOLIO_ITEMS = [
+      { id: 'port_058470', code: '058470', name: '리노공업 (058470)', tag: '전량 익절 완료', tagClass: 'status-success',
+        buyPrice: 48700, qty: 0, fixedCurr: 54100,
+        status: '12-10 확정 54,100원(+3.44%) · 20일선 50,755원 위 · 4대주 · 손익비 1:0.74 · 재진입은 20일선 50,800원 눌림에서만',
+        statusClass: 'status-success',
+        note: '11-19 20주 @ 53,500원 전량 익절 완료 (매도금 107만원) · 12-10 확정 54,100원(+3.44%) · 재진입 50,800원 · 목표 56,600원' },
+      { id: 'port_005380', code: '005380', name: '현대차 (005380)', tag: '보유/밸류업', tagClass: 'tag-highlight',
+        buyPrice: 280000, qty: 10, fixedCurr: 278000,
+        status: '12-10 확정 278,000원(+1.28%) · 지지 267,500원 · 손익비 1:1.71 트레일링 관리',
+        statusClass: 'tag-highlight' },
+      { id: 'port_000660', code: '000660', name: 'SK하이닉스 (000660)', tag: '관심/턴어라운드', tagClass: '',
+        buyPrice: 1350000, qty: 0, fixedCurr: 1268000,
+        status: '12-10 확정 1,268,000원(+3.17%) · 20일선 1,184,200원 위 · 목표 1,431,000원 · 손익비 1:1.96',
+        statusClass: '' },
+      { id: 'port_005930', code: '005930', name: '삼성전자 (005930)', tag: '관심/턴어라운드', tagClass: '',
+        buyPrice: 210000, qty: 0, fixedCurr: 186900,
+        status: '12-10 확정 186,900원(+2.47%) · 20일선 188,015원 아래 · 지지 166,000원 · 손익비 1:1.39',
+        statusClass: '' }
+    ];
+
+    const compassStages = {
+      0: {
+        angle: 180,
+        needleGradient: 'linear-gradient(to bottom, #ef4444 50%, #94a3b8 50%)',
+        badge: '🚨 위험 100%',
+        badgeBg: 'rgba(239, 68, 68, 0.15)',
+        badgeColor: 'var(--danger)',
+        title: '🧭 [나침반 진단] 뇌동매매 위험도 100% 노출',
+        advice: '아직 어떤 안전장치도 점검되지 않았습니다. 지금 주문창을 켜면 공포에 휩쓸려 시장가로 투매할 위험이 큽니다. 1번 손익비부터 침착하게 확인하세요.'
+      },
+      1: {
+        angle: 215,
+        needleGradient: 'linear-gradient(to bottom, #f97316 50%, #94a3b8 50%)',
+        badge: '🛡️ 방어 20%',
+        badgeBg: 'rgba(249, 115, 22, 0.15)',
+        badgeColor: '#ea580c',
+        title: '🧭 [나침반 진단] 상방 보상 우위 확보 (20%)',
+        advice: '손익비 1:2 원칙을 세웠습니다! 잃을 때보다 벌 때 최소 2배 이상인 유리한 고지를 선점했습니다. 다음으로 최악의 폭락을 방어할 손절 마지노선을 확정하세요.'
+      },
+      2: {
+        angle: 270,
+        needleGradient: 'linear-gradient(to bottom, #eab308 50%, #94a3b8 50%)',
+        badge: '🛡️ 안전벨트 40%',
+        badgeBg: 'rgba(234, 179, 8, 0.15)',
+        badgeColor: '#ca8a04',
+        title: '🧭 [나침반 진단] 계좌 방화벽 구축 완료 (40%)',
+        advice: '안전벨트를 맸습니다! 손절선 사수로 최대 손실은 사전에 완전히 통제됩니다. 다음은 개장 직후 가장 취약한 시초가 공포를 차단할 차례입니다.'
+      },
+      3: {
+        angle: 315,
+        needleGradient: 'linear-gradient(to bottom, #84cc16 50%, #94a3b8 50%)',
+        badge: '🛡️ 심리방패 60%',
+        badgeBg: 'rgba(132, 204, 22, 0.15)',
+        badgeColor: '#65a30d',
+        title: '🧭 [나침반 진단] 시초가 공포 방어 완료 (60%)',
+        advice: '핵심 고비를 넘겼습니다! 미장 급락 여파로 갭하락 출발하더라도, 개장 첫 30분은 공포 투매가 쏟아지는 왜곡 구간입니다. 9시 30분까지 시장가 매도 버튼을 누르지 마세요.'
+      },
+      4: {
+        angle: 340,
+        needleGradient: 'linear-gradient(to bottom, #10b981 50%, #94a3b8 50%)',
+        badge: '🛡️ 9부능선 80%',
+        badgeBg: 'rgba(16, 185, 129, 0.15)',
+        badgeColor: '#059669',
+        title: '🧭 [나침반 진단] 매크로 수급 시야 확보 (80%)',
+        advice: '시야가 넓어졌습니다! 외국인·기관의 메이저 순매수와 환율 지지선을 확인했습니다. 이제 마지막으로 감정적 충동이 아닌 사전에 계획된 분할 대응인지 확인하세요.'
+      },
+      5: {
+        angle: 360,
+        needleGradient: 'linear-gradient(to bottom, #059669 50%, #10b981 50%)',
+        badge: '🏆 매매 승인 100%',
+        badgeBg: 'rgba(5, 150, 105, 0.18)',
+        badgeColor: '#047857',
+        title: '🧭 [나침반 선언] 퀀트 실전 매매 최종 승인!',
+        advice: '완벽합니다! 감정 0%, 냉철한 원칙 100%의 프로 마인드셋입니다. 약속된 손절선 사수와 상방 분할 탈출 계획을 흔들림 없이 실행하십시오!'
+      }
+    }
+
     function universalCopy(text, btnElement, successMsg) {
       // Step 1: Immediate visual feedback on the button
       let origHtml = null;
